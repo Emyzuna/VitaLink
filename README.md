@@ -43,3 +43,16 @@ VitaLink/
 ├── database/        # DER (der.png), DDL (ddl_vitalink.sql) e Seed (seed_vitalink.sql)
 ├── docs/            # Spec-Driven Design (SDD), Matriz de RFs, BDD e Wireframes
 └── README.md        # Documentação principal do projeto
+
+##👁️ WireFrame
+
+1 tela- Login de usuário: <img width="1044" height="723" alt="image" src="https://github.com/user-attachments/assets/94b91cf5-b639-40a7-80e7-377771199cb1" />
+2 tela- Painel da UPA: <img width="1041" height="722" alt="image" src="https://github.com/user-attachments/assets/59b033f4-ba70-4425-bcfa-f6b30b83b3d8" />
+3 tela- Nova solicitação e triagem: <img width="1041" height="719" alt="image" src="https://github.com/user-attachments/assets/36527abc-9102-4b45-a8a8-28a1d8e6410c" />
+4 tela- Hospitais e Vagas compatíveis: 
+5 tela- Painel do Hospital:
+6 tela- Gestão de Leitos:
+7 tela- Transferências Recebidas:
+8 tela- Acompanhamento de transferência:
+9 tela- Histórico de transferência:
+
