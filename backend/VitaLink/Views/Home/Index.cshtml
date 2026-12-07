@@ -1,18 +1,204 @@
-﻿@{
-    ViewData["Title"] = "VitaLink";
+﻿@model VitaLink.Models.HomeDashboardViewModel
+@{
+    ViewData["Title"] = "Visão geral";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Bem-Vindo ao VitaLink</h1>
-    
-    <div>
-        <label>E-mail institucional</label>
-        <input type="email" id="email" name="email" placeholder="nome@instituicao.saude.br" required/><br>
+<div class="container-fluid py-4">
+    <!-- Cabeçalho -->
+    <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-3">
+        <div>
+            <small class="text-muted d-block mb-1">Rede de urgência / <strong>Visão geral</strong></small>
+            <h2 class="fw-bold mb-1">Bom plantão, @Model.PrimeiroNome</h2>
+            <p class="text-muted mb-0">Acompanhe a regulação e priorize quem mais precisa.</p>
+        </div>
 
-        <br><label>Senha</label>
-        <input type="password" id="senha" name="senha" placeholder="Digite sua senha"/><br>
-        <br><button type="button" onclick="window.location.href='@Url.Action("Index", "UnidadeSaude")'">Entrar na plataforma</button>
+        <a asp-controller="Transferencia" asp-action="Create" class="btn btn-success px-3 py-2 fw-semibold">
+            + Nova solicitação
+        </a>
     </div>
 
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
+        <small class="text-muted">@DateTime.Now.ToString("dddd, dd 'de' MMMM 'de' yyyy")</small>
+        <span class="badge bg-success-subtle text-success border border-success-subtle px-3 py-2">
+            ● Rede atualizada às @Model.HorarioAtualizacao
+        </span>
+    </div>
 
+    <!-- 4 Cards de KPIs -->
+    <div class="row g-3 mb-4">
+        <div class="col-sm-6 col-xl-3">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <div class="text-muted small mb-1">Transferências em andamento</div>
+                    <div class="fs-2 fw-bold text-dark">@Model.TransferenciasEmAndamento.ToString("D2")</div>
+                    <small class="text-muted">@Model.AguardamReserva aguardam reserva</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-sm-6 col-xl-3">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <div class="text-muted small mb-1">Solicitações sem leito</div>
+                    <div class="fs-2 fw-bold text-warning">@Model.SolicitacoesSemLeito.ToString("D2")</div>
+                    <small class="text-muted">Priorize os casos de maior risco</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-sm-6 col-xl-3">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <div class="text-muted small mb-1">Pacientes em trânsito</div>
+                    <div class="fs-2 fw-bold text-primary">@Model.PacientesEmTransito.ToString("D2")</div>
+                    <small class="text-muted">Cuidado em movimento</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-sm-6 col-xl-3">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <div class="text-muted small mb-1">Admitidos hoje</div>
+                    <div class="fs-2 fw-bold text-success">@Model.AdmitidosHoje.ToString("D2")</div>
+                    <small class="text-muted">Transferências concluídas</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Banner de Alerta -->
+    @if (Model.SolicitacoesAltoRiscoSemVaga > 0)
+    {
+        <div class="alert alert-warning d-flex flex-wrap justify-content-between align-items-center border-0 shadow-sm mb-4" role="alert">
+            <div class="d-flex align-items-center gap-2">
+                <span class="badge bg-warning text-dark fw-bold">ATENÇÃO</span>
+                <span>
+                    <strong>@Model.SolicitacoesAltoRiscoSemVaga</strong> solicitações de alto risco aguardam uma vaga. Revise a fila de regulação.
+                </span>
+            </div>
+            <a asp-action="Index" asp-route-status="Solicitado" class="fw-semibold text-decoration-none text-dark">
+                Ver solicitações →
+            </a>
+        </div>
+    }
+
+    <!-- Tabela de Transferências Prioritárias -->
+    <div class="card border-0 shadow-sm">
+        <div class="card-body">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
+                <div>
+                    <h5 class="fw-bold mb-0">Transferências prioritárias</h5>
+                    <small class="text-muted">Visão das solicitações mais recentes da unidade (@Model.NomeUnidade)</small>
+                </div>
+
+                <!-- Filtro por Especialidade -->
+                <form method="get" asp-action="Index" class="d-flex align-items-center gap-2">
+                    <input type="hidden" name="status" value="@Model.StatusSelecionado" />
+                    <select name="especialidade" class="form-select form-select-sm" onchange="this.form.submit()">
+                        <option value="">Todas as especialidades</option>
+                        @foreach (var esp in Model.EspecialidadesDisponiveis)
+                        {
+                            <option value="@esp" selected="@(esp == Model.EspecialidadeSelecionada)">@esp</option>
+                        }
+                    </select>
+                </form>
+            </div>
+
+            <!-- Abas de Status -->
+            <ul class="nav nav-tabs mb-3">
+                <li class="nav-item">
+                    <a class="nav-link @(Model.StatusSelecionado == "Todas" ? "active fw-bold" : "text-muted")"
+                       asp-action="Index" asp-route-status="Todas" asp-route-especialidade="@Model.EspecialidadeSelecionada">
+                        Todas (@Model.TotalTodas)
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link @(Model.StatusSelecionado == "Solicitado" ? "active fw-bold" : "text-muted")"
+                       asp-action="Index" asp-route-status="Solicitado" asp-route-especialidade="@Model.EspecialidadeSelecionada">
+                        Solicitado (@Model.TotalSolicitado)
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link @(Model.StatusSelecionado == "LeitoReservado" ? "active fw-bold" : "text-muted")"
+                       asp-action="Index" asp-route-status="LeitoReservado" asp-route-especialidade="@Model.EspecialidadeSelecionada">
+                        Leito reservado (@Model.TotalLeitoReservado)
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link @(Model.StatusSelecionado == "EmTransito" ? "active fw-bold" : "text-muted")"
+                       asp-action="Index" asp-route-status="EmTransito" asp-route-especialidade="@Model.EspecialidadeSelecionada">
+                        Em trânsito (@Model.TotalEmTransito)
+                    </a>
+                </li>
+            </ul>
+
+            <!-- Listagem -->
+            @if (!Model.Transferencias.Any())
+            {
+                <div class="text-center text-muted py-4">
+                    Nenhuma transferência encontrada para os filtros selecionados.
+                </div>
+            }
+            else
+            {
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-light small text-muted text-uppercase">
+                            <tr>
+                                <th>Paciente / Solicitação</th>
+                                <th>Risco</th>
+                                <th>Especialidade</th>
+                                <th>Destino</th>
+                                <th>Estado</th>
+                                <th class="text-end">Atualização</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model.Transferencias)
+                            {
+                                var badgeRisco = item.NivelRisco == "Alto" ? "bg-danger-subtle text-danger"
+                                : item.NivelRisco == "Moderado" ? "bg-warning-subtle text-warning-emphasis"
+                                : "bg-secondary-subtle text-secondary";
+
+                                var badgeStatus = item.Status == "LeitoReservado" ? "bg-success-subtle text-success"
+                                : item.Status == "EmTransito" ? "bg-primary-subtle text-primary"
+                                : "bg-warning-subtle text-warning-emphasis";
+
+                                <tr>
+                                    <td>
+                                        <div class="fw-semibold">@item.Paciente · @item.Idade anos</div>
+                                        <small class="text-muted">@item.CodigoSolicitacao</small>
+                                    </td>
+                                    <td>
+                                        <span class="badge @badgeRisco px-2 py-1">@item.RiscoLabel</span>
+                                    </td>
+                                    <td>@item.Especialidade</td>
+                                    <td class="@(item.Destino == "Aguardando vaga" ? "text-muted" : "")">@item.Destino</td>
+                                    <td>
+                                        <span class="badge @badgeStatus px-2 py-1">@item.StatusLabel</span>
+                                    </td>
+                                    <td class="text-end">
+                                        <a asp-controller="Transferencia" asp-action="Edit" asp-route-id="@item.IdTransferencia"
+                                           class="text-decoration-none text-muted fw-semibold">
+                                            @item.UltimaAtualizacao →
+                                        </a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        </div>
+
+        <div class="card-footer bg-white d-flex justify-content-between align-items-center py-3">
+            <small class="text-muted">
+                Exibindo @Model.TotalExibidas de @Model.TransferenciasEmAndamento transferências ativas
+            </small>
+            <a asp-controller="Transferencia" asp-action="Index" class="small fw-semibold text-decoration-none text-success">
+                Abrir todas as transferências →
+            </a>
+        </div>
+    </div>
 </div>

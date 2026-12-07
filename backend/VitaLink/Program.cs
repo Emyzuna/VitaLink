@@ -2,6 +2,7 @@ using System.Text.Json.Serialization;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.EntityFrameworkCore;
 using VitaLink.Models;
+using VitaLink.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -14,6 +15,8 @@ builder.Services.AddControllersWithViews()
 
 builder.Services.AddDbContext<VitaLinkContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("ConexaoSqlServer")));
+
+builder.Services.AddScoped<DashboardService>();
 
 // Libera requisições vindas da pasta /frontend (outra porta/origem) com suporte a cookies
 builder.Services.AddCors(options =>
