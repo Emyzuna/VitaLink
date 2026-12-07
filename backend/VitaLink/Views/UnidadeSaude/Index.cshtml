@@ -4,10 +4,10 @@
     ViewData["Title"] = "Index";
 }
 
-<h1>Index</h1>
+<h1>Visão geral do hospital</h1>
 
 <p>
-    <a asp-action="Create">Create New</a>
+    <a asp-action="Create">Nova solicitação</a>
 </p>
 <table class="table">
     <thead>
@@ -24,6 +24,26 @@
             <th></th>
         </tr>
     </thead>
+    <div class="dados">
+        
+        <div class="transferencia">
+            <label>Tranferencias em andamento</label>
+        </div>
+
+        <div class="solicitacaoLeito">
+            <label>Solicitação sem leito</label>
+        </div>
+
+        <div class="pacienteTransito">
+            <label>Pacientes em trânsito</label>
+        </div>
+
+        <div class="admitidoHoje">
+            <label>Adimitos hoje</label>
+        </div>
+
+    </div>
+
     <tbody>
 @foreach (var item in Model) {
         <tr>
