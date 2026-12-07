@@ -1,54 +1,47 @@
 ﻿@model VitaLink.Models.Gestor
 
 @{
-    ViewData["Title"] = "Edit";
+    ViewData["Title"] = "Editar Gestor";
 }
 
-<h1>Edit</h1>
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="vl-card p-4">
+            <h2 class="h4 fw-bold border-bottom pb-3 mb-4">Editar Médico / Gestor</h2>
+            <form asp-action="Edit" method="post">
+                <input type="hidden" asp-for="IdGestor" />
 
-<h4>Gestor</h4>
-<hr />
-<div class="row">
-    <div class="col-md-4">
-        <form asp-action="Edit">
-            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-            <input type="hidden" asp-for="IdGestor" />
-            <div class="form-group">
-                <label asp-for="IdUniPresente" class="control-label"></label>
-                <select asp-for="IdUniPresente" class="form-control" asp-items="ViewBag.IdUniPresente"></select>
-                <span asp-validation-for="IdUniPresente" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="NomeGestor" class="control-label"></label>
-                <input asp-for="NomeGestor" class="form-control" />
-                <span asp-validation-for="NomeGestor" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="Email" class="control-label"></label>
-                <input asp-for="Email" class="form-control" />
-                <span asp-validation-for="Email" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="SenhaHash" class="control-label"></label>
-                <input asp-for="SenhaHash" class="form-control" />
-                <span asp-validation-for="SenhaHash" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="Perfil" class="control-label"></label>
-                <input asp-for="Perfil" class="form-control" />
-                <span asp-validation-for="Perfil" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <input type="submit" value="Save" class="btn btn-primary" />
-            </div>
-        </form>
+                <div class="mb-3">
+                    <label asp-for="NomeGestor" class="form-label fw-semibold">Nome Completo</label>
+                    <input asp-for="NomeGestor" class="form-control" required />
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Email" class="form-label fw-semibold">E-mail</label>
+                    <input asp-for="Email" type="email" class="form-control" required />
+                </div>
+                <div class="mb-3">
+                    <label asp-for="SenhaHash" class="form-label fw-semibold">Senha</label>
+                    <input asp-for="SenhaHash" class="form-control" required />
+                </div>
+                <div class="row g-3 mb-4">
+                    <div class="col-6">
+                        <label asp-for="Perfil" class="form-label fw-semibold">Perfil</label>
+                        <select asp-for="Perfil" class="form-select">
+                            <option value="MedicoUPA">MedicoUPA</option>
+                            <option value="GestorHospital">GestorHospital</option>
+                        </select>
+                    </div>
+                    <div class="col-6">
+                        <label asp-for="IdUniPresente" class="form-label fw-semibold">Unidade (ID)</label>
+                        <select asp-for="IdUniPresente" class="form-select" asp-items="ViewBag.IdUniPresente"></select>
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-end gap-2">
+                    <a asp-action="Index" class="btn btn-light border">Voltar</a>
+                    <button type="submit" class="btn btn-primary">Salvar Alterações</button>
+                </div>
+            </form>
+        </div>
     </div>
 </div>
-
-<div>
-    <a asp-action="Index">Back to List</a>
-</div>
-
-@section Scripts {
-    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
-}

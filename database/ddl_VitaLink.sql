@@ -1,55 +1,78 @@
+CREATE DATABASE VitaLink;
+GO
+
 USE VitaLink;
 GO
 
--- 1. UNIDADES DE SAÚDE (Gerará Id_Unidade de 1 a 5)
-INSERT INTO Unidade_Saude (Nome_Unidade, Tipo, Cidade) VALUES
-('UPA Zona Norte - Dr. Fernando Franco', 'UPA', 'Aracaju'),
-('UPA Zona Sul - Nestor Piva', 'UPA', 'Aracaju'),
-('Hospital de Urgência Regional (HUSE)', 'HOSPITAL', 'Aracaju'),
-('Hospital Universitário São Lucas', 'HOSPITAL', 'Aracaju'),
-('Hospital Metropolitano do Coração', 'HOSPITAL', 'Nossa Senhora do Socorro');
+-- Tabela de Unidades de SaÃºde (UPAs e Hospitais)
+CREATE TABLE Unidade_Saude (
+    Id_Unidade INT IDENTITY(1,1) PRIMARY KEY,
+    Nome_Unidade NVARCHAR(120) NOT NULL,
+    Tipo NVARCHAR(20) NOT NULL,
+    Cidade NVARCHAR(80) NOT NULL,
+    CONSTRAINT chk_Unidade_Tipo CHECK (Tipo IN ('UPA', 'HOSPITAL'))
+);
 GO
 
--- 2. GESTORES (Gerará Id_Gestor de 1 a 5 | Senha hash BCrypt: VitaLink@2026)
-INSERT INTO Gestor (Id_UniPresente, Nome_Gestor, Email, Senha_Hash, Perfil) VALUES
-(1, 'Dra. Emi Tutubas', 'tutuba.upa@vitalink.com', '$2a$11$rBnK7zQ8X9yW2vL4mN6pOeJ5hG3fD1sA8kL0qW9eR7tY5uI3oP1aK', 'MedicoUPA'),
-(2, 'Dr. Carlos Eduardo Silva', 'carlos.upa@vitalink.com', '$2a$11$rBnK7zQ8X9yW2vL4mN6pOeJ5hG3fD1sA8kL0qW9eR7tY5uI3oP1aK', 'MedicoUPA'),
-(3, 'Enf. Gestor Roberto Lima', 'roberto.huse@vitalink.com', '$2a$11$rBnK7zQ8X9yW2vL4mN6pOeJ5hG3fD1sA8kL0qW9eR7tY5uI3oP1aK', 'GestorHospital'),
-(4, 'Gestora Fernanda Costa', 'fernanda.saolucas@vitalink.com', '$2a$11$rBnK7zQ8X9yW2vL4mN6pOeJ5hG3fD1sA8kL0qW9eR7tY5uI3oP1aK', 'GestorHospital'),
-(5, 'Gestor Wallce Junior', 'wall.coracao@vitalink.com', '$2a$11$rBnK7zQ8X9yW2vL4mN6pOeJ5hG3fD1sA8kL0qW9eR7tY5uI3oP1aK', 'GestorHospital');
+-- Tabela de Gestores (MÃ©dicos Reguladores e Gestores de Leitos)
+CREATE TABLE Gestor (
+    Id_Gestor INT IDENTITY(1,1) PRIMARY KEY,
+    Id_UniPresente INT NOT NULL,
+    Nome_Gestor NVARCHAR(100) NOT NULL,
+    Email NVARCHAR(150) NOT NULL UNIQUE,
+    Senha_Hash NVARCHAR(255) NOT NULL,
+    Perfil NVARCHAR(20) NOT NULL,
+    CONSTRAINT fk_Gestor_Unidade FOREIGN KEY (Id_UniPresente) REFERENCES Unidade_Saude(Id_Unidade),
+    CONSTRAINT chk_Gestor_Perfil CHECK (Perfil IN ('MedicoUPA', 'GestorHospital'))
+);
 GO
 
--- 3. LEITOS (Gerará Id_Leito de 1 a 5)
-INSERT INTO Leito (Id_Hospital, Especialidade, Total, Disponiveis) VALUES
-(3, 'UTI Adulto', 20, 4),
-(3, 'Neurologia', 10, 1), -- Apenas 1 vaga livre (cenário de concorrência)
-(4, 'Ortopedia', 15, 0),  -- Lotado (cenário sem vagas)
-(4, 'UTI Adulto', 12, 2),
-(5, 'Cardiologia', 18, 5);
+-- Tabela de Capacidade de Leitos por Especialidade nos Hospitais
+CREATE TABLE Leito (
+    Id_Leito INT IDENTITY(1,1) PRIMARY KEY,
+    Id_Hospital INT NOT NULL,
+    Especialidade NVARCHAR(60) NOT NULL,
+    Total INT NOT NULL,
+    Disponiveis INT NOT NULL,
+    CONSTRAINT fk_Leito_Hospital FOREIGN KEY (Id_Hospital) REFERENCES Unidade_Saude(Id_Unidade),
+    CONSTRAINT chk_Leito_Total CHECK (Total >= 0),
+    CONSTRAINT chk_Leito_Disponiveis CHECK (Disponiveis >= 0 AND Disponiveis <= Total),
+    CONSTRAINT uq_Hospital_Especialidade UNIQUE (Id_Hospital, Especialidade)
+);
 GO
 
--- 4. TRANSFERÊNCIAS (Gerará Id_Transferencia de 1 a 5)
-INSERT INTO Transferencia (
-    Id_Upa, Id_Leito, Iniciais, Idade, Especialidade, 
-    Saturacao, Freq_Cardiaca, Pressao, Score, Risco, Status, Criado_Em
-) VALUES
-(1, 5, 'J.M.S.', 68, 'Cardiologia', 86, 134, 88, 92, 'VERMELHO', 'Admitido', DATEADD(HOUR, -3, GETDATE())),
-(2, 1, 'A.C.R.', 54, 'UTI Adulto', 89, 122, 95, 84, 'VERMELHO', 'EmTransito', DATEADD(MINUTE, -45, GETDATE())),
-(1, 2, 'M.L.O.', 41, 'Neurologia', 92, 115, 110, 65, 'LARANJA', 'LeitoReservado', DATEADD(MINUTE, -20, GETDATE())),
-(2, NULL, 'R.P.N.', 33, 'Ortopedia', 96, 98, 120, 35, 'AMARELO', 'Solicitado', DATEADD(MINUTE, -10, GETDATE())),
-(1, 4, 'E.F.B.', 75, 'UTI Adulto', 88, 128, 90, 88, 'VERMELHO', 'Admitido', DATEADD(HOUR, -5, GETDATE()));
+-- Tabela de SolicitaÃ§Ãµes de TransferÃªncia e Triagem ClÃ­nica
+CREATE TABLE Transferencia (
+    Id_Transferencia INT IDENTITY(1,1) PRIMARY KEY,
+    Id_Upa INT NOT NULL,
+    Id_Leito INT NULL,
+    Iniciais NVARCHAR(15) NOT NULL,
+    Idade INT NOT NULL,
+    Especialidade NVARCHAR(60) NOT NULL,
+    Saturacao INT NOT NULL,
+    Freq_Cardiaca INT NOT NULL,
+    Pressao INT NOT NULL,
+    Score INT NOT NULL,
+    Risco NVARCHAR(20) NOT NULL,
+    Status NVARCHAR(25) NOT NULL DEFAULT 'Solicitado',
+    Criado_Em DATETIME2 NOT NULL DEFAULT GETDATE(),
+    CONSTRAINT fk_Transf_Upa FOREIGN KEY (Id_Upa) REFERENCES Unidade_Saude(Id_Unidade),
+    CONSTRAINT fk_Transf_Leito FOREIGN KEY (Id_Leito) REFERENCES Leito(Id_Leito),
+    CONSTRAINT chk_Transf_Score CHECK (Score BETWEEN 0 AND 100),
+    CONSTRAINT chk_Transf_Risco CHECK (Risco IN ('VERMELHO', 'LARANJA', 'AMARELO')),
+    CONSTRAINT chk_Transf_Status CHECK (Status IN ('Solicitado', 'LeitoReservado', 'EmTransito', 'Admitido', 'Cancelado'))
+);
 GO
 
--- 5. HISTÓRICO DE STATUS
-INSERT INTO Historico (Id_Transferencia, Id_Gestor, Status_Antigo, Status_Novo, Data_Hora) VALUES
-(1, 1, NULL, 'Solicitado', DATEADD(HOUR, -3, GETDATE())),
-(1, 1, 'Solicitado', 'LeitoReservado', DATEADD(MINUTE, -175, GETDATE())),
-(1, 1, 'LeitoReservado', 'EmTransito', DATEADD(MINUTE, -160, GETDATE())),
-(1, 5, 'EmTransito', 'Admitido', DATEADD(MINUTE, -130, GETDATE())),
-(2, 2, NULL, 'Solicitado', DATEADD(MINUTE, -45, GETDATE())),
-(2, 2, 'Solicitado', 'LeitoReservado', DATEADD(MINUTE, -42, GETDATE())),
-(2, 2, 'LeitoReservado', 'EmTransito', DATEADD(MINUTE, -30, GETDATE())),
-(3, 1, NULL, 'Solicitado', DATEADD(MINUTE, -20, GETDATE())),
-(3, 1, 'Solicitado', 'LeitoReservado', DATEADD(MINUTE, -18, GETDATE())),
-(4, 2, NULL, 'Solicitado', DATEADD(MINUTE, -10, GETDATE()));
+-- Tabela de Auditoria / Linha do Tempo das TransferÃªncias
+CREATE TABLE Historico (
+    Id_Historico INT IDENTITY(1,1) PRIMARY KEY,
+    Id_Transferencia INT NOT NULL,
+    Id_Gestor INT NOT NULL,
+    Status_Antigo NVARCHAR(25) NULL,
+    Status_Novo NVARCHAR(25) NOT NULL,
+    Data_Hora DATETIME2 NOT NULL DEFAULT GETDATE(),
+    CONSTRAINT fk_Hist_Transf FOREIGN KEY (Id_Transferencia) REFERENCES Transferencia(Id_Transferencia) ON DELETE CASCADE,
+    CONSTRAINT fk_Hist_Gestor FOREIGN KEY (Id_Gestor) REFERENCES Gestor(Id_Gestor)
+);
 GO

@@ -1,46 +1,59 @@
 ﻿@model VitaLink.Models.Historico
 
 @{
-    ViewData["Title"] = "Create";
+    ViewData["Title"] = "Registrar Evento no Histórico";
 }
 
-<h1>Create</h1>
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="vl-card p-4">
+            <h2 class="h4 fw-bold border-bottom pb-3 mb-4">Registrar Movimentação</h2>
+            <form asp-action="Create" method="post">
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
 
-<h4>Historico</h4>
-<hr />
-<div class="row">
-    <div class="col-md-4">
-        <form asp-action="Create">
-            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-            <div class="form-group">
-                <label asp-for="IdTransferencia" class="control-label"></label>
-                <select asp-for="IdTransferencia" class ="form-control" asp-items="ViewBag.IdTransferencia"></select>
-            </div>
-            <div class="form-group">
-                <label asp-for="IdGestor" class="control-label"></label>
-                <select asp-for="IdGestor" class ="form-control" asp-items="ViewBag.IdGestor"></select>
-            </div>
-            <div class="form-group">
-                <label asp-for="StatusAntigo" class="control-label"></label>
-                <input asp-for="StatusAntigo" class="form-control" />
-                <span asp-validation-for="StatusAntigo" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="StatusNovo" class="control-label"></label>
-                <input asp-for="StatusNovo" class="form-control" />
-                <span asp-validation-for="StatusNovo" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <input type="submit" value="Create" class="btn btn-primary" />
-            </div>
-        </form>
+                <div class="row g-3 mb-3">
+                    <div class="col-6">
+                        <label asp-for="IdTransferencia" class="form-label fw-semibold">Transferência (ID)</label>
+                        <select asp-for="IdTransferencia" class="form-select" asp-items="ViewBag.IdTransferencia"></select>
+                    </div>
+                    <div class="col-6">
+                        <label asp-for="IdGestor" class="form-label fw-semibold">Gestor (ID)</label>
+                        <select asp-for="IdGestor" class="form-select" asp-items="ViewBag.IdGestor"></select>
+                    </div>
+                </div>
+
+                <div class="row g-3 mb-3">
+                    <div class="col-6">
+                        <label asp-for="StatusAntigo" class="form-label fw-semibold">Status Anterior</label>
+                        <select asp-for="StatusAntigo" class="form-select">
+                            <option value="">-- Nenhum (Início) --</option>
+                            <option value="Solicitado">Solicitado</option>
+                            <option value="LeitoReservado">LeitoReservado</option>
+                            <option value="EmTransito">EmTransito</option>
+                        </select>
+                    </div>
+                    <div class="col-6">
+                        <label asp-for="StatusNovo" class="form-label fw-semibold">Novo Status</label>
+                        <select asp-for="StatusNovo" class="form-select">
+                            <option value="Solicitado">Solicitado</option>
+                            <option value="LeitoReservado">LeitoReservado</option>
+                            <option value="EmTransito">EmTransito</option>
+                            <option value="Admitido">Admitido</option>
+                            <option value="Cancelado">Cancelado</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <label asp-for="DataHora" class="form-label fw-semibold">Data e Hora</label>
+                    <input asp-for="DataHora" type="datetime-local" class="form-control" value="@DateTime.Now.ToString("yyyy-MM-ddTHH:mm")" />
+                </div>
+
+                <div class="d-flex justify-content-end gap-2">
+                    <a asp-action="Index" class="btn btn-light border">Cancelar</a>
+                    <button type="submit" class="btn btn-primary">Salvar Registro</button>
+                </div>
+            </form>
+        </div>
     </div>
 </div>
-
-<div>
-    <a asp-action="Index">Back to List</a>
-</div>
-
-@section Scripts {
-    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
-}

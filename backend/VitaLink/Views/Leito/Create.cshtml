@@ -1,47 +1,65 @@
 ﻿@model VitaLink.Models.Leito
 
 @{
-    ViewData["Title"] = "Create";
+    ViewData["Title"] = "Cadastrar Bloco de Leitos";
 }
 
-<h1>Create</h1>
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="vl-card p-4">
+            <h2 class="h4 fw-bold border-bottom pb-3 mb-4">Cadastrar Capacidade de Leitos</h2>
 
-<h4>Leito</h4>
-<hr />
-<div class="row">
-    <div class="col-md-4">
-        <form asp-action="Create">
-            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-            <div class="form-group">
-                <label asp-for="IdHospital" class="control-label"></label>
-                <select asp-for="IdHospital" class ="form-control" asp-items="ViewBag.IdHospital"></select>
+            <div id="alertaCapacidade" class="alert alert-danger d-none">
+                A quantidade de leitos disponíveis não pode exceder a capacidade total.
             </div>
-            <div class="form-group">
-                <label asp-for="Especialidade" class="control-label"></label>
-                <input asp-for="Especialidade" class="form-control" />
-                <span asp-validation-for="Especialidade" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="Total" class="control-label"></label>
-                <input asp-for="Total" class="form-control" />
-                <span asp-validation-for="Total" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="Disponiveis" class="control-label"></label>
-                <input asp-for="Disponiveis" class="form-control" />
-                <span asp-validation-for="Disponiveis" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <input type="submit" value="Create" class="btn btn-primary" />
-            </div>
-        </form>
+
+            <form asp-action="Create" method="post" id="formLeitoCreate">
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+                <div class="mb-3">
+                    <label asp-for="IdHospital" class="form-label fw-semibold">Hospital (ID)</label>
+                    <select asp-for="IdHospital" class="form-select" asp-items="ViewBag.IdHospital"></select>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Especialidade" class="form-label fw-semibold">Especialidade</label>
+                    <select asp-for="Especialidade" class="form-select">
+                        <option value="UTI Adulto">UTI Adulto</option>
+                        <option value="Cardiologia">Cardiologia</option>
+                        <option value="Neurologia">Neurologia</option>
+                        <option value="Ortopedia">Ortopedia</option>
+                    </select>
+                </div>
+
+                <div class="row g-3 mb-4">
+                    <div class="col-6">
+                        <label asp-for="Total" class="form-label fw-semibold">Capacidade Total</label>
+                        <input asp-for="Total" id="leitoTotal" type="number" min="1" class="form-control" required />
+                    </div>
+                    <div class="col-6">
+                        <label asp-for="Disponiveis" class="form-label fw-semibold">Leitos Disponíveis</label>
+                        <input asp-for="Disponiveis" id="leitoDisp" type="number" min="0" class="form-control" required />
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-end gap-2">
+                    <a asp-action="Index" class="btn btn-light border">Cancelar</a>
+                    <button type="submit" class="btn btn-success">Salvar Leitos</button>
+                </div>
+            </form>
+        </div>
     </div>
 </div>
 
-<div>
-    <a asp-action="Index">Back to List</a>
-</div>
-
 @section Scripts {
-    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    <script>
+        document.getElementById('formLeitoCreate').addEventListener('submit', function (e) {
+            const total = parseInt(document.getElementById('leitoTotal').value) || 0;
+            const disp = parseInt(document.getElementById('leitoDisp').value) || 0;
+            if (disp > total) {
+                e.preventDefault();
+                document.getElementById('alertaCapacidade').classList.remove('d-none');
+            }
+        });
+    </script>
 }

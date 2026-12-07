@@ -1,42 +1,30 @@
 ﻿@model VitaLink.Models.Leito
 
 @{
-    ViewData["Title"] = "Details";
+    ViewData["Title"] = "Detalhes dos Leitos";
 }
 
-<h1>Details</h1>
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="vl-card p-4">
+            <h2 class="h4 fw-bold border-bottom pb-3 mb-3">Detalhes da Capacidade Hospitalar</h2>
+            <dl class="row mb-4">
+                <dt class="col-sm-5">Hospital</dt>
+                <dd class="col-sm-7 fw-bold">@(Model.IdHospitalNavigation?.NomeUnidade ?? $"Hospital #{Model.IdHospital}")</dd>
 
-<div>
-    <h4>Leito</h4>
-    <hr />
-    <dl class="row">
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Especialidade)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Especialidade)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Total)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Total)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Disponiveis)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Disponiveis)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.IdHospitalNavigation)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.IdHospitalNavigation.IdUnidade)
-        </dd>
-    </dl>
-</div>
-<div>
-    <a asp-action="Edit" asp-route-id="@Model?.IdLeito">Edit</a> |
-    <a asp-action="Index">Back to List</a>
+                <dt class="col-sm-5">Especialidade</dt>
+                <dd class="col-sm-7">@Model.Especialidade</dd>
+
+                <dt class="col-sm-5">Capacidade Total</dt>
+                <dd class="col-sm-7">@Model.Total leitos</dd>
+
+                <dt class="col-sm-5">Disponíveis Agora</dt>
+                <dd class="col-sm-7 text-success fw-bold">@Model.Disponiveis leitos</dd>
+            </dl>
+            <div class="d-flex gap-2">
+                <a asp-action="Edit" asp-route-id="@Model.IdLeito" class="btn btn-primary">Editar</a>
+                <a asp-action="Index" class="btn btn-outline-secondary">Voltar</a>
+            </div>
+        </div>
+    </div>
 </div>
