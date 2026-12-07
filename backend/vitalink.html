@@ -1,0 +1,1378 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VitaLink — Rede de Urgência | Visão Geral</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --sidebar-bg: #132A2E;
+            --sidebar-hover: #1C3A3F;
+            --sidebar-active: #21494A;
+            --sidebar-text: #9DB2B5;
+            --sidebar-text-active: #FFFFFF;
+            --bg-main: #F4F7F7;
+            --bg-card: #FFFFFF;
+            --border-color: #E3EAEB;
+            --text-primary: #18272A;
+            --text-secondary: #64767A;
+            --text-muted: #8B9B9E;
+            --brand-teal: #237A6E;
+            --brand-teal-hover: #1B6359;
+            --brand-teal-light: #E6F4F1;
+            --amber-bg: #FDF4E3;
+            --amber-badge: #F8DFC1;
+            --amber-text: #A85A1B;
+            --amber-number: #C6691C;
+            --blue-number: #2358A6;
+            --blue-bg: #E7EEF9;
+            --blue-text: #2758A3;
+            --risk-bg: #FCECE6;
+            --risk-text: #C25338;
+            --green-dot: #22B573;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            display: flex;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            width: 248px;
+            background-color: var(--sidebar-bg);
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 24px 16px 18px;
+            flex-shrink: 0;
+            user-select: none;
+        }
+
+        .brand-box {
+            padding: 0 8px 28px;
+        }
+
+        .brand-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-logo {
+            width: 34px;
+            height: 34px;
+            background: linear-gradient(135deg, #2B8A7E, #1F6E64);
+            border-radius: 9px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-weight: 700;
+            font-size: 20px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+        }
+
+        .brand-title {
+            font-size: 19px;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+            color: #FFFFFF;
+        }
+
+        .brand-subtitle {
+            font-size: 9.5px;
+            letter-spacing: 0.9px;
+            color: #7E9699;
+            margin-top: 8px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .nav-section-label {
+            font-size: 10.5px;
+            font-weight: 600;
+            letter-spacing: 0.8px;
+            color: #6B8488;
+            padding: 0 12px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .nav-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 11px 14px;
+            border-radius: 8px;
+            font-size: 13.5px;
+            font-weight: 500;
+            color: var(--sidebar-text);
+            cursor: pointer;
+            transition: all 0.18s ease;
+        }
+
+            .nav-item:hover {
+                background-color: var(--sidebar-hover);
+                color: #E2ECEE;
+            }
+
+            .nav-item.active {
+                background-color: var(--sidebar-active);
+                color: var(--sidebar-text-active);
+                font-weight: 600;
+            }
+
+            .nav-item svg {
+                width: 17px;
+                height: 17px;
+                opacity: 0.85;
+                flex-shrink: 0;
+            }
+
+            .nav-item.active svg {
+                color: #4AD2BE;
+                opacity: 1;
+            }
+
+        .sidebar-footer {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .unit-card {
+            background-color: #19353A;
+            border: 1px solid #23464C;
+            border-radius: 10px;
+            padding: 14px;
+        }
+
+        .unit-label {
+            font-size: 9.5px;
+            font-weight: 600;
+            letter-spacing: 0.7px;
+            color: #7C979B;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+
+        .unit-name {
+            font-size: 13px;
+            font-weight: 600;
+            color: #FFFFFF;
+            margin-bottom: 6px;
+        }
+
+        .unit-status {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 11.5px;
+            color: #93B4B8;
+        }
+
+        .status-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background-color: var(--green-dot);
+            box-shadow: 0 0 0 3px rgba(34, 181, 115, 0.18);
+        }
+
+        .help-link {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 12px;
+            font-size: 13px;
+            color: var(--sidebar-text);
+            cursor: pointer;
+            border-radius: 6px;
+            transition: color 0.15s;
+        }
+
+            .help-link:hover {
+                color: #fff;
+            }
+
+        .version-text {
+            font-size: 11px;
+            color: #5C7478;
+            padding: 6px 12px 0;
+            border-top: 1px solid #1E3B40;
+        }
+
+        /* MAIN CONTENT */
+        .main-wrapper {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+
+        /* TOPBAR */
+        .topbar {
+            height: 64px;
+            background-color: #FFFFFF;
+            border-bottom: 1px solid var(--border-color);
+            padding: 0 32px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 13px;
+        }
+
+            .breadcrumb span.root {
+                color: var(--text-secondary);
+            }
+
+            .breadcrumb span.sep {
+                color: #CBD5D7;
+            }
+
+            .breadcrumb span.current {
+                font-weight: 600;
+                color: var(--text-primary);
+            }
+
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .demo-badge {
+            background-color: #EEF2F3;
+            color: #5B6E72;
+            font-size: 12px;
+            font-weight: 500;
+            padding: 6px 16px;
+            border-radius: 6px;
+        }
+
+        .notif-btn {
+            position: relative;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #495B5E;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 6px;
+            border-radius: 8px;
+            transition: background 0.15s;
+        }
+
+            .notif-btn:hover {
+                background-color: #F0F4F5;
+            }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            padding: 4px 8px;
+            border-radius: 8px;
+            transition: background 0.15s;
+        }
+
+            .user-profile:hover {
+                background-color: #F4F7F7;
+            }
+
+        .user-info {
+            text-align: right;
+        }
+
+        .user-name {
+            font-size: 13.5px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .user-role {
+            font-size: 11.5px;
+            color: var(--text-secondary);
+        }
+
+        /* PAGE CONTENT */
+        .content {
+            padding: 28px 32px 40px;
+            max-width: 1360px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 18px;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .page-title {
+            font-size: 26px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            color: var(--text-primary);
+            margin-bottom: 6px;
+        }
+
+        .page-subtitle {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        .btn-primary {
+            background-color: var(--brand-teal);
+            color: #FFFFFF;
+            border: none;
+            border-radius: 8px;
+            padding: 11px 18px;
+            font-size: 13.5px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: background-color 0.18s ease, transform 0.1s ease;
+            box-shadow: 0 1px 2px rgba(16, 24, 40, 0.06);
+        }
+
+            .btn-primary:hover {
+                background-color: var(--brand-teal-hover);
+            }
+
+            .btn-primary:active {
+                transform: scale(0.98);
+            }
+
+        .meta-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .date-text {
+            font-size: 12.5px;
+            color: var(--text-secondary);
+        }
+
+        .sync-pill {
+            background-color: #E7F3F1;
+            color: #217368;
+            font-size: 12px;
+            font-weight: 500;
+            padding: 5px 12px;
+            border-radius: 6px;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .sync-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background-color: #238A7B;
+        }
+
+        /* KPI GRID */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-bottom: 20px;
+        }
+
+        .kpi-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 20px 22px;
+            box-shadow: 0 1px 3px rgba(16, 24, 40, 0.02);
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+
+            .kpi-card:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 4px 12px rgba(16, 24, 40, 0.05);
+            }
+
+        .kpi-label {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            margin-bottom: 12px;
+        }
+
+        .kpi-value {
+            font-size: 30px;
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 10px;
+            letter-spacing: -0.6px;
+        }
+
+            .kpi-value.dark {
+                color: var(--text-primary);
+            }
+
+            .kpi-value.amber {
+                color: var(--amber-number);
+            }
+
+            .kpi-value.blue {
+                color: var(--blue-number);
+            }
+
+            .kpi-value.teal {
+                color: var(--brand-teal);
+            }
+
+        .kpi-sub {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        /* ALERT BANNER */
+        .alert-banner {
+            background-color: var(--amber-bg);
+            border: 1px solid #F6E2C4;
+            border-radius: 10px;
+            padding: 13px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 22px;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .alert-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 13px;
+            color: #8A4A17;
+        }
+
+        .alert-tag {
+            background-color: var(--amber-badge);
+            color: #9C4E12;
+            font-size: 10.5px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            padding: 4px 9px;
+            border-radius: 5px;
+            text-transform: uppercase;
+        }
+
+        .alert-action {
+            background: none;
+            border: none;
+            color: #8A4A17;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+            .alert-action:hover {
+                text-decoration: underline;
+            }
+
+        /* TABLE SECTION CARD */
+        .table-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 24px 24px 12px;
+            box-shadow: 0 1px 3px rgba(16, 24, 40, 0.02);
+        }
+
+        .table-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 20px;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .table-title {
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+        }
+
+        .table-subtitle {
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        .specialty-select {
+            background-color: #EEF2F3;
+            border: 1px solid transparent;
+            border-radius: 7px;
+            padding: 8px 14px;
+            font-size: 12.5px;
+            font-weight: 500;
+            color: #425457;
+            cursor: pointer;
+            outline: none;
+            transition: border-color 0.15s;
+        }
+
+            .specialty-select:focus {
+                border-color: var(--brand-teal);
+            }
+
+        /* TABS */
+        .tabs-bar {
+            display: flex;
+            gap: 28px;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 4px;
+            overflow-x: auto;
+        }
+
+        .tab-btn {
+            background: none;
+            border: none;
+            padding: 10px 2px 12px;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            cursor: pointer;
+            position: relative;
+            white-space: nowrap;
+            transition: color 0.15s;
+        }
+
+            .tab-btn:hover {
+                color: var(--text-primary);
+            }
+
+            .tab-btn.active {
+                color: var(--brand-teal);
+                font-weight: 600;
+            }
+
+                .tab-btn.active::after {
+                    content: '';
+                    position: absolute;
+                    bottom: -1px;
+                    left: 0;
+                    right: 0;
+                    height: 2.5px;
+                    background-color: var(--brand-teal);
+                    border-radius: 2px 2px 0 0;
+                }
+
+        /* TABLE */
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        th {
+            font-size: 10.5px;
+            font-weight: 600;
+            letter-spacing: 0.6px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            padding: 16px 12px 12px;
+            border-bottom: 1px solid #EEF2F3;
+        }
+
+        td {
+            padding: 16px 12px;
+            border-bottom: 1px solid #F1F5F5;
+            font-size: 13.5px;
+            vertical-align: middle;
+        }
+
+        tbody tr {
+            cursor: pointer;
+            transition: background-color 0.14s ease;
+        }
+
+            tbody tr:hover {
+                background-color: #F8FAFA;
+            }
+
+            tbody tr:last-child td {
+                border-bottom: none;
+            }
+
+        .patient-name {
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 3px;
+        }
+
+        .patient-id {
+            font-size: 11.5px;
+            color: var(--text-muted);
+        }
+
+        .risk-badge {
+            display: inline-block;
+            background-color: var(--risk-bg);
+            color: var(--risk-text);
+            font-size: 11.5px;
+            font-weight: 600;
+            padding: 4px 12px;
+            border-radius: 6px;
+        }
+
+            .risk-badge.medium {
+                background-color: #FEF3C7;
+                color: #B45309;
+            }
+
+        .specialty-text {
+            color: #36474A;
+            font-weight: 400;
+        }
+
+        .dest-text {
+            color: #36474A;
+        }
+
+        .dest-waiting {
+            color: var(--text-muted);
+        }
+
+        .status-pill {
+            display: inline-block;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 5px 14px;
+            border-radius: 6px;
+            min-width: 118px;
+            text-align: center;
+        }
+
+        .status-reservado {
+            background-color: #E3F3EE;
+            color: #217667;
+        }
+
+        .status-solicitado {
+            background-color: #FBF1D9;
+            color: #9E6816;
+        }
+
+        .status-transito {
+            background-color: var(--blue-bg);
+            color: var(--blue-text);
+        }
+
+        .time-cell {
+            color: var(--text-secondary);
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .table-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 16px;
+            padding-top: 4px;
+            font-size: 12.5px;
+            color: var(--text-secondary);
+        }
+
+        .link-all {
+            color: var(--brand-teal);
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            cursor: pointer;
+        }
+
+            .link-all:hover {
+                text-decoration: underline;
+            }
+
+        /* MODAL */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 31, 34, 0.5);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            padding: 16px;
+        }
+
+            .modal-overlay.open {
+                display: flex;
+            }
+
+        .modal-box {
+            background: #fff;
+            border-radius: 14px;
+            width: 100%;
+            max-width: 480px;
+            padding: 24px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.18);
+            animation: fadeIn 0.18s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+        }
+
+        .modal-title {
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 20px;
+            color: var(--text-secondary);
+            cursor: pointer;
+        }
+
+        .form-group {
+            margin-bottom: 14px;
+        }
+
+            .form-group label {
+                display: block;
+                font-size: 12.5px;
+                font-weight: 600;
+                color: var(--text-primary);
+                margin-bottom: 6px;
+            }
+
+            .form-group input,
+            .form-group select {
+                width: 100%;
+                padding: 10px 12px;
+                border: 1px solid #D3DFE1;
+                border-radius: 8px;
+                font-size: 13.5px;
+                outline: none;
+            }
+
+                .form-group input:focus,
+                .form-group select:focus {
+                    border-color: var(--brand-teal);
+                }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .modal-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .btn-secondary {
+            background: #EEF2F3;
+            color: var(--text-primary);
+            border: none;
+            border-radius: 8px;
+            padding: 10px 16px;
+            font-size: 13.5px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* TOAST */
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background-color: #132A2E;
+            color: #fff;
+            padding: 12px 18px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 500;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+            opacity: 0;
+            transform: translateY(10px);
+            pointer-events: none;
+            transition: all 0.22s ease;
+            z-index: 1100;
+        }
+
+            .toast.show {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+        @media (max-width: 1024px) {
+            .kpi-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                display: none;
+            }
+
+            .kpi-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div>
+            <div class="brand-box">
+                <div class="brand-header">
+                    <div class="brand-logo">+</div>
+                    <span class="brand-title">VitaLink</span>
+                </div>
+                <div class="brand-subtitle">Conectando o Cuidado</div>
+            </div>
+
+            <div class="nav-section-label">Área da UPA</div>
+            <ul class="nav-list">
+                <li class="nav-item active" onclick="selectNav(this, 'Visão geral')">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+                        <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+                        <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+                        <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+                    </svg>
+                    Visão geral
+                </li>
+                <li class="nav-item" onclick="openModal()">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                    </svg>
+                    Nova solicitação
+                </li>
+                <li class="nav-item" onclick="selectNav(this, 'Transferências')">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="17 1 21 5 17 9"></polyline>
+                        <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
+                        <polyline points="7 23 3 19 7 15"></polyline>
+                        <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
+                    </svg>
+                    Transferências
+                </li>
+                <li class="nav-item" onclick="selectNav(this, 'Histórico')">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="9"></circle>
+                        <polyline points="12 7 12 12 15 14"></polyline>
+                    </svg>
+                    Histórico
+                </li>
+            </ul>
+        </div>
+
+        <div class="sidebar-footer">
+            <div class="unit-card">
+                <div class="unit-label">Unidade Conectada</div>
+                <div class="unit-name">UPA Vila Mariana</div>
+                <div class="unit-status">
+                    <span class="status-dot"></span>
+                    Conexão em tempo real
+                </div>
+            </div>
+
+            <div class="help-link" onclick="showToast('Central de ajuda: suporte 24h da rede de regulação.')">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+                    <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                </svg>
+                Central de ajuda
+            </div>
+
+            <div class="version-text">VitaLink · MVP / v.1.0</div>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-wrapper">
+        <!-- TOPBAR -->
+        <header class="topbar">
+            <div class="breadcrumb">
+                <span class="root">Rede de urgência</span>
+                <span class="sep">/</span>
+                <span class="current" id="breadcrumbCurrent">Visão geral</span>
+            </div>
+
+            <div class="topbar-right">
+                <span class="demo-badge">Demonstração</span>
+
+                <button class="notif-btn" title="Notificações" onclick="showToast('2 notificações de alta prioridade na fila.')">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                        <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                    </svg>
+                </button>
+
+                <div class="user-profile" onclick="showToast('Perfil ativo: Dra. Ana Martins (CRM-SP)')">
+                    <div class="user-info">
+                        <div class="user-name">Dra. Ana Martins</div>
+                        <div class="user-role">Médico Regulador</div>
+                    </div>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#64767A" stroke-width="2">
+                        <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
+                </div>
+            </div>
+        </header>
+
+        <!-- CONTENT -->
+        <main class="content">
+            <div class="page-header">
+                <div>
+                    <h1 class="page-title">Bom plantão, Dra. Ana</h1>
+                    <p class="page-subtitle">Acompanhe a regulação e prioritize quem mais precisa.</p>
+                </div>
+                <button class="btn-primary" onclick="openModal()">
+                    <span>+</span> Nova solicitação
+                </button>
+            </div>
+
+            <div class="meta-bar">
+                <span class="date-text">Quarta-feira, 02 de dezembro de 2026</span>
+                <span class="sync-pill">
+                    <span class="sync-dot"></span>
+                    <span id="syncTime">Rede atualizada às 14:42</span>
+                </span>
+            </div>
+
+            <!-- KPI CARDS -->
+            <section class="kpi-grid">
+                <div class="kpi-card">
+                    <div class="kpi-label">Transferências em andamento</div>
+                    <div class="kpi-value dark" id="kpiTotal">12</div>
+                    <div class="kpi-sub">3 aguardam reserva</div>
+                </div>
+
+                <div class="kpi-card">
+                    <div class="kpi-label">Solicitações sem leito</div>
+                    <div class="kpi-value amber" id="kpiSemLeito">03</div>
+                    <div class="kpi-sub">Priorize os casos de maior risco</div>
+                </div>
+
+                <div class="kpi-card">
+                    <div class="kpi-label">Pacientes em trânsito</div>
+                    <div class="kpi-value blue" id="kpiTransito">04</div>
+                    <div class="kpi-sub">Cuidado em movimento</div>
+                </div>
+
+                <div class="kpi-card">
+                    <div class="kpi-label">Admitidos hoje</div>
+                    <div class="kpi-value teal">08</div>
+                    <div class="kpi-sub">Transferências concluídas</div>
+                </div>
+            </section>
+
+            <!-- ALERT BANNER -->
+            <div class="alert-banner">
+                <div class="alert-left">
+                    <span class="alert-tag">Atenção</span>
+                    <span><strong id="highRiskCount">2</strong> solicitações de alto risco aguardam uma vaga. Revise a fila de regulação.</span>
+                </div>
+                <button class="alert-action" onclick="filterTab('Solicitado')">
+                    Ver solicitações <span>→</span>
+                </button>
+            </div>
+
+            <!-- TABLE CARD -->
+            <section class="table-card">
+                <div class="table-header">
+                    <div>
+                        <h2 class="table-title">Transferências prioritárias</h2>
+                        <p class="table-subtitle">Visão das solicitações mais recentes da unidade</p>
+                    </div>
+
+                    <select class="specialty-select" id="specialtyFilter" onchange="renderTable()">
+                        <option value="all">Todas as especialidades</option>
+                        <option value="UTI Adulto">UTI Adulto</option>
+                        <option value="Cardiologia">Cardiologia</option>
+                        <option value="Neurologia">Neurologia</option>
+                    </select>
+                </div>
+
+                <!-- TABS -->
+                <div class="tabs-bar">
+                    <button class="tab-btn active" data-tab="all" onclick="filterTab('all', this)">
+                        Todas (<span id="countAll">12</span>)
+                    </button>
+                    <button class="tab-btn" data-tab="Solicitado" onclick="filterTab('Solicitado', this)">
+                        Solicitado (<span id="countSolicitado">3</span>)
+                    </button>
+                    <button class="tab-btn" data-tab="Leito reservado" onclick="filterTab('Leito reservado', this)">
+                        Leito reservado (<span id="countReservado">5</span>)
+                    </button>
+                    <button class="tab-btn" data-tab="Em trânsito" onclick="filterTab('Em trânsito', this)">
+                        Em trânsito (<span id="countTransito">4</span>)
+                    </button>
+                </div>
+
+                <!-- TABLE -->
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Paciente / Solicitação</th>
+                                <th>Risco</th>
+                                <th>Especialidade</th>
+                                <th>Destino</th>
+                                <th>Estado</th>
+                                <th>Atualização</th>
+                            </tr>
+                        </thead>
+                        <tbody id="transfersBody">
+                            <!-- Preenchido via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <div class="table-footer">
+                <span id="footerSummary">Exibindo 4 de 12 transferências ativas</span>
+                <a class="link-all" onclick="toggleShowAll()" id="toggleAllLink">
+                    Abrir todas as transferências →
+                </a>
+            </div>
+        </main>
+    </div>
+
+    <!-- MODAL NOVA SOLICITAÇÃO -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3 class="modal-title">Nova solicitação de transferência</h3>
+                <button class="close-btn" onclick="closeModal()">×</button>
+            </div>
+            <form onsubmit="addTransfer(event)">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Nome do paciente</label>
+                        <input type="text" id="pName" placeholder="Ex: Marcos Lima" required />
+                    </div>
+                    <div class="form-group">
+                        <label>Idade</label>
+                        <input type="number" id="pAge" placeholder="Ex: 58" min="0" max="120" required />
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Score de Risco (0-100)</label>
+                        <input type="number" id="pRisk" value="84" min="1" max="100" required />
+                    </div>
+                    <div class="form-group">
+                        <label>Especialidade</label>
+                        <select id="pSpecialty">
+                            <option value="UTI Adulto">UTI Adulto</option>
+                            <option value="Cardiologia">Cardiologia</option>
+                            <option value="Neurologia">Neurologia</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Destino (opcional)</label>
+                    <input type="text" id="pDest" placeholder="Deixe vazio para 'Aguardando vaga'" />
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" onclick="closeModal()">Cancelar</button>
+                    <button type="submit" class="btn-primary">Criar solicitação</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- TOAST -->
+    <div class="toast" id="toast"></div>
+
+    <script>const transfers = [
+      {
+        name: "João Pereira",
+        age: 67,
+        code: "VT-2026-0142",
+        risk: 86,
+        riskLabel: "Alto",
+        specialty: "UTI Adulto",
+        destination: "Hospital São Lucas",
+        status: "Leito reservado",
+        updatedAt: "14:35"
+      },
+      {
+        name: "Maria Oliveira",
+        age: 72,
+        code: "VT-2026-0141",
+        risk: 92,
+        riskLabel: "Alto",
+        specialty: "Cardiologia",
+        destination: "Aguardando vaga",
+        status: "Solicitado",
+        updatedAt: "14:31"
+      },
+      {
+        name: "Carlos Santos",
+        age: 54,
+        code: "VT-2026-0140",
+        risk: 81,
+        riskLabel: "Alto",
+        specialty: "Neurologia",
+        destination: "Hospital Municipal",
+        status: "Em trânsito",
+        updatedAt: "14:25"
+      },
+      {
+        name: "Helena Costa",
+        age: 61,
+        code: "VT-2026-0139",
+        risk: 76,
+        riskLabel: "Alto",
+        specialty: "UTI Adulto",
+        destination: "Aguardando vaga",
+        status: "Solicitado",
+        updatedAt: "14:18"
+      },
+      {
+        name: "Roberto Almeida",
+        age: 69,
+        code: "VT-2026-0138",
+        risk: 79,
+        riskLabel: "Alto",
+        specialty: "Cardiologia",
+        destination: "Hospital Santa Casa",
+        status: "Leito reservado",
+        updatedAt: "14:05"
+      },
+      {
+        name: "Fernanda Souza",
+        age: 48,
+        code: "VT-2026-0137",
+        risk: 64,
+        riskLabel: "Moderado",
+        specialty: "Neurologia",
+        destination: "Hospital das Clínicas",
+        status: "Em trânsito",
+        updatedAt: "13:52"
+      }
+    ];
+
+    let currentTab = "all";
+    let showAllRows = false;
+
+    function getStatusClass(status) {
+      if (status === "Leito reservado") return "status-reservado";
+      if (status === "Solicitado") return "status-solicitado";
+      return "status-transito";
+    }
+
+    function renderTable() {
+      const tbody = document.getElementById("transfersBody");
+      const specialty = document.getElementById("specialtyFilter").value;
+
+      const filtered = transfers.filter(item => {
+        const matchTab = currentTab === "all" || item.status === currentTab;
+        const matchSpec = specialty === "all" || item.specialty === specialty;
+        return matchTab && matchSpec;
+      });
+
+      const visibleRows = showAllRows ? filtered : filtered.slice(0, 4);
+
+      tbody.innerHTML = visibleRows.map(item => {
+        const isWaiting = item.destination === "Aguardando vaga";
+        const riskClass = item.risk >= 75 ? "" : "medium";
+        return `
+          <tr onclick="showToast('Ficha ${item.code}: ${item.name} — ${item.status} (${item.destination})')">
+            <td>
+              <div class="patient-name">${item.name} · ${item.age} anos</div>
+              <div class="patient-id">${item.code}</div>
+            </td>
+            <td>
+              <span class="risk-badge ${riskClass}">${item.risk} · ${item.riskLabel}</span>
+            </td>
+            <td class="specialty-text">${item.specialty}</td>
+            <td class="${isWaiting ? 'dest-waiting' : 'dest-text'}">${item.destination}</td>
+            <td>
+              <span class="status-pill ${getStatusClass(item.status)}">${item.status}</span>
+            </td>
+            <td>
+              <div class="time-cell">${item.updatedAt} <span>→</span></div>
+            </td>
+          </tr>
+        `;
+      }).join("");
+
+      const totalActive = 12 + (transfers.length - 6);
+      document.getElementById("footerSummary").textContent =
+        `Exibindo ${visibleRows.length} de ${totalActive} transferências ativas`;
+    }
+
+    function filterTab(tab, btnElement) {
+      currentTab = tab;
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      if (btnElement) {
+        btnElement.classList.add("active");
+      } else {
+        const target = document.querySelector(`.tab-btn[data-tab="${tab}"]`);
+        if (target) target.classList.add("active");
+      }
+      renderTable();
+    }
+
+    function toggleShowAll() {
+      showAllRows = !showAllRows;
+      document.getElementById("toggleAllLink").textContent = showAllRows
+        ? "Mostrar resumo (4 linhas) ↑"
+        : "Abrir todas as transferências →";
+      renderTable();
+    }
+
+    function selectNav(el, label) {
+      document.querySelectorAll(".nav-item").forEach(i => i.classList.remove("active"));
+      el.classList.add("active");
+      document.getElementById("breadcrumbCurrent").textContent = label;
+    }
+
+    function openModal() {
+      document.getElementById("modalOverlay").classList.add("open");
+    }
+
+    function closeModal() {
+      document.getElementById("modalOverlay").classList.remove("open");
+    }
+
+    function addTransfer(e) {
+      e.preventDefault();
+      const name = document.getElementById("pName").value.trim();
+      const age = parseInt(document.getElementById("pAge").value, 10);
+      const risk = parseInt(document.getElementById("pRisk").value, 10);
+      const specialty = document.getElementById("pSpecialty").value;
+      const destInput = document.getElementById("pDest").value.trim();
+
+      const now = new Date();
+      const timeStr = now.toTimeString().slice(0, 5);
+      const nextNum = 143 + (transfers.length - 6);
+
+      transfers.unshift({
+        name,
+        age,
+        code: `VT-2026-0${nextNum}`,
+        risk,
+        riskLabel: risk >= 75 ? "Alto" : "Moderado",
+        specialty,
+        destination: destInput || "Aguardando vaga",
+        status: destInput ? "Leito reservado" : "Solicitado",
+        updatedAt: timeStr
+      });
+
+      // Atualiza contadores visuais
+      const extra = transfers.length - 6;
+      document.getElementById("kpiTotal").textContent = 12 + extra;
+      document.getElementById("countAll").textContent = 12 + extra;
+      if (!destInput) {
+        const semLeito = 3 + transfers.slice(0, extra).filter(t => t.status === "Solicitado").length;
+        document.getElementById("kpiSemLeito").textContent = String(semLeito).padStart(2, "0");
+        document.getElementById("countSolicitado").textContent = semLeito;
+      }
+      document.getElementById("syncTime").textContent = `Rede atualizada às ${timeStr}`;
+
+      e.target.reset();
+      closeModal();
+      renderTable();
+      showToast(`Solicitação criada para ${name}!`);
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 3200);
+    }
+
+    renderTable();</script>
+</body>
+</html>
