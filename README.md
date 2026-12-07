@@ -97,31 +97,22 @@ cd VitaLink
 ## 👁️ Wireframes (Modelagem Visual)
 
 **1. Tela — Login de Usuário:**
-<img width="1044" height="723" alt="Wireframe Login de Usuário" src="https://github.com/user-attachments/assets/94b91cf5-b639-40a7-80e7-377771199cb1" />
+<img width="1044" height="700" alt="Wireframe Login de Usuário" src="https://github.com/Emyzuna/VitaLink/blob/main/docs/prints/Tela%20de%20login.png" />
 
-**2. Tela — Painel da UPA:**
-<img width="1041" height="722" alt="Wireframe Painel da UPA" src="https://github.com/user-attachments/assets/59b033f4-ba25-4425-bcfa-f6b033f4b3d8" />
+**2. Tela — Visão Geral do Hospital:**
+<img width="1041" height="750" alt="Wireframe Painel da UPA" src="https://github.com/Emyzuna/VitaLink/blob/main/docs/prints/Vis%C3%A3o%20Geral%20Hospitalar.png" />
 
-**3. Tela — Nova Solicitação e Triagem:**
-<img width="1041" height="719" alt="Wireframe Nova Solicitação e Triagem" src="https://github.com/user-attachments/assets/36527abc-9102-4b45-a8a8-28a1d8e6410c" />
+**3. Tela — Nova Solicitação de Transferência:**
+<img width="1041" height="750" alt="Wireframe Nova Solicitação e Triagem" src="https://github.com/Emyzuna/VitaLink/blob/main/docs/prints/Novo%20pedido%20de%20Transfer%C3%AAncia.png" />
 
 **4. Tela — Hospitais e Vagas Compatíveis:**
-*(Cole a imagem aqui pelo editor do GitHub)*
+<img width="1041" height="750" alt="Hospitais Disponíveis" src="https://github.com/Emyzuna/VitaLink/blob/main/docs/prints/Hospitais%20Compat%C3%ADveis.png" />
 
-**5. Tela — Painel do Hospital:**
-*(Cole a imagem aqui pelo editor do GitHub)*
+**5. Tela — Acompanhamento de Transferência:**
+<img width="1041" height="750" alt="Acompanhamento de Transferência" src="https://github.com/Emyzuna/VitaLink/blob/main/docs/prints/Acompanhamento%20de%20tranfer%C3%AAncia%2004.png" />
 
-**6. Tela — Gestão de Leitos:**
-*(Cole a imagem aqui pelo editor do GitHub)*
-
-**7. Tela — Transferências Recebidas:**
-*(Cole a imagem aqui pelo editor do GitHub)*
-
-**8. Tela — Acompanhamento de Transferência:**
-*(Cole a imagem aqui pelo editor do GitHub)*
-
-**9. Tela — Histórico de Transferência:**
-*(Cole a imagem aqui pelo editor do GitHub)*
+**6. Tela — Histórico de Transferência:**
+<img width="1041" height="750" alt="Histórico de Transferência" src="https://github.com/Emyzuna/VitaLink/blob/main/docs/prints/Hist%C3%B3rico%20de%20Transfer%C3%AAncia.png" />
 
 ---
 
