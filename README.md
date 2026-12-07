@@ -122,11 +122,11 @@ cd VitaLink
 
 | Tela de Login (RBAC) | Triagem & Solicitação (UPA) |
 | :---: | :---: |
-| ![Login](./docs/prints/login.png) | ![Triagem UPA](./docs/prints/triagem_upa.png) |
+| ![Login](./docs/prints/login.png) | ![Triagem UPA](./docs/prints/Visão%20Hospitalar.png) |
 
 | Gestão de Leitos (Hospital) | Linha do Tempo da Transferência |
 | :---: | :---: |
-| ![Gestão de Leitos](./docs/prints/gestao_leitos.png) | ![Timeline](./docs/prints/timeline.png) |
+| ![Gestão de Leitos](./docs/prints/Gestão%20de%20Leitos.png) | ![Timeline](./docs/prints/Linha%20do%20Tempo.png) |
 
 ---
 
