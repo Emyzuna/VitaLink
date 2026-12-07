@@ -1,0 +1,46 @@
+﻿@model VitaLink.Models.Historico
+
+@{
+    ViewData["Title"] = "Create";
+}
+
+<h1>Create</h1>
+
+<h4>Historico</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                <label asp-for="IdTransferencia" class="control-label"></label>
+                <select asp-for="IdTransferencia" class ="form-control" asp-items="ViewBag.IdTransferencia"></select>
+            </div>
+            <div class="form-group">
+                <label asp-for="IdGestor" class="control-label"></label>
+                <select asp-for="IdGestor" class ="form-control" asp-items="ViewBag.IdGestor"></select>
+            </div>
+            <div class="form-group">
+                <label asp-for="StatusAntigo" class="control-label"></label>
+                <input asp-for="StatusAntigo" class="form-control" />
+                <span asp-validation-for="StatusAntigo" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="StatusNovo" class="control-label"></label>
+                <input asp-for="StatusNovo" class="form-control" />
+                <span asp-validation-for="StatusNovo" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Create" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

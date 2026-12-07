@@ -1,8 +1,16 @@
 ﻿@{
-    ViewData["Title"] = "Home Page";
+    ViewData["Title"] = "VitaLink";
 }
 
 <div class="text-center">
-    <h1 class="display-4">Welcome</h1>
+    <h1 class="display-4">Bem-Vindo ao VitaLink</h1>
     <p>Learn about <a href="https://docs.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+    <div>
+        <label>E-mail institucional</label>
+        <input type="email" id="email" name="email" placeholder="nome@instituicao.saude.br" required/><br>
+
+        <br><label>Senha</label>
+        <input type="password" id="senha" name="senha" placeholder="Digite sua senha"/><br>
+        <br><button>Entrar na plataforma</button>
+    </div>
 </div>

@@ -1,0 +1,53 @@
+﻿@model IEnumerable<VitaLink.Models.Leito>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Especialidade)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Total)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Disponiveis)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.IdHospitalNavigation)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Especialidade)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Total)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Disponiveis)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.IdHospitalNavigation.IdUnidade)
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.IdLeito">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.IdLeito">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.IdLeito">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

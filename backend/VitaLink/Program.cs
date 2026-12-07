@@ -1,9 +1,17 @@
+using Microsoft.EntityFrameworkCore;
+using VitaLink.Models; // Subsitua pelo namespace real das suas Models
+
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
+// Adicionar os serviços ao contêiner
 builder.Services.AddControllersWithViews();
 
+// Registrando o DbContext com a String de Conexão
+builder.Services.AddDbContext<VitaLinkContext>(options =>
+    options.UseSqlServer(builder.Configuration.GetConnectionString("ConexaoSqlServer")));
+
 var app = builder.Build();
+
 
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
