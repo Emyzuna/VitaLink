@@ -150,5 +150,5 @@ cd VitaLink
 ## 👥 Equipe de Desenvolvimento — SENAI 2026
 
 * **[Carlos Eduardo]**
-* **Wallace Alves]**
+* **[Wallace Alves]**
 * **[Nicolas Ricardo]**
