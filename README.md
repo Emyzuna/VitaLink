@@ -3,9 +3,13 @@
 > Plataforma web de despacho e regulação hospitalar em tempo real que automatiza a triagem clínica de pacientes graves e garante a reserva transacional de leitos especializados entre UPAs e hospitais.
 
 ![Status](https://img.shields.io/badge/Status-Em_Desenvolvimento-yellow)
-![.NET](https://img.shields.io/badge/.NET-8.0-512BD4?logo=dotnet)
-![MySQL](https://img.shields.io/badge/MySQL-8.0-4479A1?logo=mysql&logoColor=white)
+![.NET](https://img.shields.io/badge/.NET-7.0-512BD4?logo=dotnet)
+![SQL Server](https://img.shields.io/badge/SQL_Server-CC2927?logo=microsoftsqlserver&logoColor=white)
 ![License](https://img.shields.io/badge/SENAI-Projeto_Final_2026-blue)
+
+🔗 **Links Rápidos:**
+* 🎥 **Vídeo Demonstrativo (3 a 5 min):** *Indisponível no momento*
+* 🌐 **Aplicação em Produção (Deploy):** *[Indisponível no momento]*
 
 ---
 
@@ -19,18 +23,18 @@ O **VitaLink** resolve esse problema conectando **Médicos Reguladores (UPAs)** 
 - **RF01 — Autenticação e Controle de Acesso (RBAC):** Login seguro via JWT com perfis distintos (`MedicoUPA` e `GestorHospital`).
 - **RF02 — Gestão de Capacidade Hospitalar:** Atualização em tempo real de leitos totais e disponíveis por especialidade (UTI Adulto, Cardiologia, Neurologia, Ortopedia).
 - **RF03 — Triagem Automática e Reserva Atômica:** Cálculo automático do *Score de Gravidade* (0 a 100) a partir dos sinais vitais (Saturação O₂, Frequência Cardíaca e Pressão Sistólica), ranqueamento de hospitais compatíveis e reserva transacional da vaga.
-- **RF04 — Rastreabilidade e Monitoramento:** Máquina de estados auditável (`Solicitado` → `LeitoReservado` → `EmTransito` → `Admitido`) com linha do tempo detalhada e indicadores de ocupação.
+- **RF04 — Rastreabilidade e Monitoramento:** Máquina de estados auditável (`Solicitado` → `LeitoReservado` → `EmTransito` → `Admitido` ou `Cancelado`) com linha do tempo detalhada e indicadores de ocupação.
 
 ---
 
 ## 🛠️ Stack Tecnológica
 
-- **Back-end:** C# / ASP.NET Core Web API (.NET 8)
-- **ORM:** Entity Framework Core 8 (Pomelo MySQL)
-- **Banco de Dados:** MySQL 8.0
+- **Back-end:** C# / ASP.NET Core Web API (.NET 7.0)
+- **ORM:** Entity Framework Core 7.0 (`Microsoft.EntityFrameworkCore.SqlServer`)
+- **Banco de Dados:** Microsoft SQL Server (SSMS)
 - **Front-end:** HTML5, CSS3 e JavaScript Vanilla (ES6+)
 - **Segurança:** Autenticação Bearer JWT + Hash de senhas com BCrypt
-- **Metodologia de Engenharia:** Spec-Driven Design (SDD) & Behavior-Driven Development (BDD)
+- **Metodologia de Engenharia:** Spec-Driven Design (SDD), Behavior-Driven Development (BDD) & GitFlow
 
 ---
 
@@ -38,21 +42,113 @@ O **VitaLink** resolve esse problema conectando **Médicos Reguladores (UPAs)** 
 
 ```text
 VitaLink/
-├── backend/         # API RESTful em ASP.NET Core (.NET 8)
+├── backend/         # API RESTful em ASP.NET Core (.NET 7.0)
 ├── frontend/        # Interface Web responsiva (UPA & Hospital)
 ├── database/        # DER (der.png), DDL (ddl_vitalink.sql) e Seed (seed_vitalink.sql)
-├── docs/            # Spec-Driven Design (SDD), Matriz de RFs, BDD e Wireframes
+├── docs/            # Template SDD, Matriz de RFs, Cenários BDD e Prints
+│   └── prints/      # Capturas de tela do sistema em execução
 └── README.md        # Documentação principal do projeto
+```
 
-##👁️ WireFrame
+---
 
-1 tela- Login de usuário: <img width="1044" height="723" alt="image" src="https://github.com/user-attachments/assets/94b91cf5-b639-40a7-80e7-377771199cb1" />
-2 tela- Painel da UPA: <img width="1041" height="722" alt="image" src="https://github.com/user-attachments/assets/59b033f4-ba70-4425-bcfa-f6b30b83b3d8" />
-3 tela- Nova solicitação e triagem: <img width="1041" height="719" alt="image" src="https://github.com/user-attachments/assets/36527abc-9102-4b45-a8a8-28a1d8e6410c" />
-4 tela- Hospitais e Vagas compatíveis: 
-5 tela- Painel do Hospital:
-6 tela- Gestão de Leitos:
-7 tela- Transferências Recebidas:
-8 tela- Acompanhamento de transferência:
-9 tela- Histórico de transferência:
+## 🚀 Como Rodar o Projeto Localmente
 
+### 1. Pré-requisitos
+- [.NET 7.0 SDK](https://dotnet.microsoft.com/pt-br/download/dotnet/7.0)
+- [Microsoft SQL Server](https://www.microsoft.com/pt-br/sql-server/sql-server-downloads) e SQL Server Management Studio (SSMS)
+- [Git](https://git-scm.com/) e VS Code (com extensão *Live Server* recomendada para o front-end)
+
+### 2. Clonar o Repositório
+```bash
+git clone [https://github.com/Emyzuna/VitaLink.git](https://github.com/Emyzuna/VitaLink.git)
+cd VitaLink
+```
+
+### 3. Configurar o Banco de Dados (SQL Server)
+1. Abra o **SQL Server Management Studio (SSMS)** e conecte-se à sua instância local.
+2. Abra e execute o script `database/ddl_vitalink.sql` para criar o banco `vitalink_db` e todas as tabelas.
+3. Em seguida, abra e execute o script `database/seed_vitalink.sql` para popular as unidades de saúde, leitos e usuários de teste.
+
+### 4. Configurar e Iniciar o Back-end (.NET 7.0)
+1. Navegue até a pasta do back-end:
+   ```bash
+   cd backend
+   ```
+2. No arquivo `appsettings.json`, ajuste a `DefaultConnection` com o nome do seu servidor SQL Server local:
+   ```json
+   "ConnectionStrings": {
+     "DefaultConnection": "Server=localhost;Database=vitalink_db;Trusted_Connection=True;TrustServerCertificate=True;"
+   }
+   ```
+3. Restaure os pacotes e inicie a API:
+   ```bash
+   dotnet restore
+   dotnet run
+   ```
+   A API e a documentação Swagger estarão disponíveis em `http://localhost:5000/swagger` (ou na porta exibida no terminal).
+
+### 5. Iniciar o Front-end
+1. Abra a pasta `frontend/` no VS Code.
+2. Clique com o botão direito em `index.html` e selecione **Open with Live Server** (ou abra o arquivo diretamente no navegador).
+
+---
+
+## 👁️ Wireframes (Modelagem Visual)
+
+**1. Tela — Login de Usuário:**
+<img width="1044" height="723" alt="Wireframe Login de Usuário" src="https://github.com/user-attachments/assets/94b91cf5-b639-40a7-80e7-377771199cb1" />
+
+**2. Tela — Painel da UPA:**
+<img width="1041" height="722" alt="Wireframe Painel da UPA" src="https://github.com/user-attachments/assets/59b033f4-ba25-4425-bcfa-f6b033f4b3d8" />
+
+**3. Tela — Nova Solicitação e Triagem:**
+<img width="1041" height="719" alt="Wireframe Nova Solicitação e Triagem" src="https://github.com/user-attachments/assets/36527abc-9102-4b45-a8a8-28a1d8e6410c" />
+
+**4. Tela — Hospitais e Vagas Compatíveis:**
+*(Cole a imagem aqui pelo editor do GitHub)*
+
+**5. Tela — Painel do Hospital:**
+*(Cole a imagem aqui pelo editor do GitHub)*
+
+**6. Tela — Gestão de Leitos:**
+*(Cole a imagem aqui pelo editor do GitHub)*
+
+**7. Tela — Transferências Recebidas:**
+*(Cole a imagem aqui pelo editor do GitHub)*
+
+**8. Tela — Acompanhamento de Transferência:**
+*(Cole a imagem aqui pelo editor do GitHub)*
+
+**9. Tela — Histórico de Transferência:**
+*(Cole a imagem aqui pelo editor do GitHub)*
+
+---
+
+## 📸 Capturas de Tela (Sistema em Execução)
+
+> *Os prints da aplicação finalizada serão adicionados nesta seção a partir de `./docs/prints/`.*
+
+| Tela de Login (RBAC) | Triagem & Solicitação (UPA) |
+| :---: | :---: |
+| ![Login](./docs/prints/login.png) | ![Triagem UPA](./docs/prints/triagem_upa.png) |
+
+| Gestão de Leitos (Hospital) | Linha do Tempo da Transferência |
+| :---: | :---: |
+| ![Gestão de Leitos](./docs/prints/gestao_leitos.png) | ![Timeline](./docs/prints/timeline.png) |
+
+---
+
+## 📄 Documentação de Engenharia (SDD & BDD)
+
+* 📐 **Diagrama Entidade-Relacionamento (DER):** [`/database/der.png`](./database/der.png)
+* 🗄️ **Scripts SQL Server (DDL & Seed):** [`/database/`](./database)
+* 📑 **Especificação Técnica (SDD), RFs e Cenários BDD:** [`/docs/`](./docs)
+
+---
+
+## 👥 Equipe de Desenvolvimento — SENAI 2026
+
+* **[Carlos Eduardo]**
+* **Wallace Alves]**
+* **[Nicolas Ricardo]**
