@@ -1,0 +1,33 @@
+﻿@model VitaLink.Models.Historico
+
+@{
+    ViewData["Title"] = "Detalhes do Histórico";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="vl-card p-4">
+            <h2 class="h4 fw-bold border-bottom pb-3 mb-3">Detalhes da Auditoria #@Model.IdHistorico</h2>
+            <dl class="row mb-4">
+                <dt class="col-sm-5">Transferência</dt>
+                <dd class="col-sm-7 fw-bold">#@Model.IdTransferencia (@(Model.IdTransferenciaNavigation?.Iniciais ?? "-"))</dd>
+
+                <dt class="col-sm-5">Status Anterior</dt>
+                <dd class="col-sm-7">@(Model.StatusAntigo ?? "Início")</dd>
+
+                <dt class="col-sm-5">Status Novo</dt>
+                <dd class="col-sm-7"><span class="badge bg-primary">@Model.StatusNovo</span></dd>
+
+                <dt class="col-sm-5">Responsável</dt>
+                <dd class="col-sm-7">@(Model.IdGestorNavigation?.NomeGestor ?? $"Gestor #{Model.IdGestor}")</dd>
+
+                <dt class="col-sm-5">Data / Hora</dt>
+                <dd class="col-sm-7">@Model.DataHora.ToString("dd/MM/yyyy HH:mm")</dd>
+            </dl>
+            <div class="d-flex gap-2">
+                <a asp-action="Edit" asp-route-id="@Model.IdHistorico" class="btn btn-primary">Editar</a>
+                <a asp-action="Index" class="btn btn-outline-secondary">Voltar</a>
+            </div>
+        </div>
+    </div>
+</div>

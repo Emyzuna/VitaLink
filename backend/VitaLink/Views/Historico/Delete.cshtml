@@ -1,0 +1,31 @@
+﻿@model VitaLink.Models.Historico
+
+@{
+    ViewData["Title"] = "Excluir Histórico";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="vl-card p-4 border-danger">
+            <h2 class="h4 fw-bold text-danger mb-2">Excluir Registro de Histórico</h2>
+            <p class="text-muted">Confirma a exclusão deste log de auditoria?</p>
+
+            <dl class="row bg-light p-3 rounded border mb-4">
+                <dt class="col-sm-5">Transferência</dt>
+                <dd class="col-sm-7">#@Model.IdTransferencia</dd>
+
+                <dt class="col-sm-5">Transição</dt>
+                <dd class="col-sm-7">@(Model.StatusAntigo ?? "Início") → @Model.StatusNovo</dd>
+
+                <dt class="col-sm-5">Data / Hora</dt>
+                <dd class="col-sm-7">@Model.DataHora.ToString("dd/MM/yyyy HH:mm")</dd>
+            </dl>
+
+            <form asp-action="Delete" method="post" class="d-flex justify-content-end gap-2">
+                <input type="hidden" asp-for="IdHistorico" />
+                <a asp-action="Index" class="btn btn-light border">Cancelar</a>
+                <button type="submit" class="btn btn-danger">Confirmar Exclusão</button>
+            </form>
+        </div>
+    </div>
+</div>
