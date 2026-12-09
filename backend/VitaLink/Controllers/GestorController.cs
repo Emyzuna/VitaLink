@@ -20,14 +20,117 @@ namespace VitaLink.Controllers
             _context = context;
         }
 
-        // GET: Gestor
+        // ==========================================
+        // ENDPOINTS API (JSON) PARA O FRONT-END
+        // ==========================================
+
+        [HttpGet("/api/Gestor")]
+        [Authorize(Roles = "Admin")]
+        public async Task<IActionResult> ListarApi()
+        {
+            var gestores = await _context.Gestors
+                .Include(g => g.IdUniPresenteNavigation)
+                .OrderBy(g => g.NomeGestor)
+                .Select(g => new
+                {
+                    idGestor = g.IdGestor,
+                    nomeGestor = g.NomeGestor,
+                    email = g.Email,
+                    perfil = g.Perfil,
+                    idUnidade = g.IdUniPresente,
+                    nomeUnidade = g.IdUniPresenteNavigation != null
+                        ? g.IdUniPresenteNavigation.NomeUnidade
+                        : "Não vinculada"
+                })
+                .ToListAsync();
+
+            return Ok(gestores);
+        }
+
+        [HttpPost("/api/Gestor")]
+        [Authorize(Roles = "Admin")]
+        public async Task<IActionResult> CriarApi([FromBody] NovoGestorRequest request)
+        {
+            if (request == null ||
+                string.IsNullOrWhiteSpace(request.NomeGestor) ||
+                string.IsNullOrWhiteSpace(request.Email) ||
+                string.IsNullOrWhiteSpace(request.Senha) ||
+                string.IsNullOrWhiteSpace(request.Perfil) ||
+                request.IdUnidade <= 0)
+            {
+                return BadRequest("Preencha todos os campos obrigatórios (nome, e-mail, senha, perfil e unidade).");
+            }
+
+            string perfilNorm = request.Perfil.Trim();
+            if (perfilNorm != "MedicoUPA" && perfilNorm != "GestorHospital" && perfilNorm != "Admin")
+            {
+                return BadRequest("Perfil inválido. Use MedicoUPA, GestorHospital ou Admin.");
+            }
+
+            string emailNorm = request.Email.Trim().ToLowerInvariant();
+            bool emailJaExiste = await _context.Gestors.AnyAsync(g => g.Email.ToLower() == emailNorm);
+            if (emailJaExiste)
+            {
+                return BadRequest("Já existe um usuário cadastrado com este e-mail.");
+            }
+
+            var novoGestor = new Gestor
+            {
+                IdUniPresente = request.IdUnidade,
+                NomeGestor = request.NomeGestor.Trim(),
+                Email = emailNorm,
+                SenhaHash = AuthController.GerarSha256(request.Senha.Trim()),
+                Perfil = perfilNorm
+            };
+
+            try
+            {
+                _context.Gestors.Add(novoGestor);
+                await _context.SaveChangesAsync();
+
+                return Ok(new
+                {
+                    idGestor = novoGestor.IdGestor,
+                    nomeGestor = novoGestor.NomeGestor,
+                    email = novoGestor.Email,
+                    perfil = novoGestor.Perfil,
+                    idUnidade = novoGestor.IdUniPresente
+                });
+            }
+            catch (DbUpdateException)
+            {
+                return StatusCode(500, "Não foi possível salvar o gestor no banco de dados.");
+            }
+        }
+
+        [HttpDelete("/api/Gestor/{id}")]
+        [Authorize(Roles = "Admin")]
+        public async Task<IActionResult> ExcluirApi(int id)
+        {
+            var gestor = await _context.Gestors.FindAsync(id);
+            if (gestor == null)
+            {
+                return NotFound("Gestor não encontrado.");
+            }
+
+            try
+            {
+                _context.Gestors.Remove(gestor);
+                await _context.SaveChangesAsync();
+                return Ok(new { mensagem = "Gestor excluído com sucesso." });
+            }
+            catch (DbUpdateException)
+            {
+                return BadRequest("Não é possível excluir este gestor porque existem registros de histórico vinculados a ele.");
+            }
+        }
+
         public async Task<IActionResult> Index()
         {
             var vitaLinkContext = _context.Gestors.Include(g => g.IdUniPresenteNavigation);
             return View(await vitaLinkContext.ToListAsync());
         }
 
-        // GET: Gestor/Details/5
         public async Task<IActionResult> Details(int? id)
         {
             if (id == null || _context.Gestors == null)
@@ -47,14 +150,13 @@ namespace VitaLink.Controllers
             return View(gestor);
         }
 
-        // GET: Gestor/Create
         public IActionResult Create()
         {
             ViewData["IdUniPresente"] = new SelectList(_context.UnidadeSaudes, "IdUnidade", "NomeUnidade");
             return View();
         }
 
-        // POST: Gestor/Create
+
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create([Bind("IdGestor,IdUniPresente,NomeGestor,Email,SenhaHash,Perfil")] Gestor gestor)
@@ -80,7 +182,6 @@ namespace VitaLink.Controllers
             return View(gestor);
         }
 
-        // GET: Gestor/Edit/5
         public async Task<IActionResult> Edit(int? id)
         {
             if (id == null || _context.Gestors == null)
@@ -98,7 +199,6 @@ namespace VitaLink.Controllers
             return View(gestor);
         }
 
-        // POST: Gestor/Edit/5
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(int id, [Bind("IdGestor,IdUniPresente,NomeGestor,Email,SenhaHash,Perfil")] Gestor gestor)
@@ -146,7 +246,6 @@ namespace VitaLink.Controllers
             return View(gestor);
         }
 
-        // GET: Gestor/Delete/5
         public async Task<IActionResult> Delete(int? id)
         {
             if (id == null || _context.Gestors == null)
@@ -166,7 +265,6 @@ namespace VitaLink.Controllers
             return View(gestor);
         }
 
-        // POST: Gestor/Delete/5
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)
@@ -202,5 +300,14 @@ namespace VitaLink.Controllers
         {
             return (_context.Gestors?.Any(e => e.IdGestor == id)).GetValueOrDefault();
         }
+    }
+
+    public class NovoGestorRequest
+    {
+        public string NomeGestor { get; set; }
+        public string Email { get; set; }
+        public string Senha { get; set; }
+        public string Perfil { get; set; }
+        public int IdUnidade { get; set; }
     }
 }
