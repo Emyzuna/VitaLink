@@ -1,0 +1,89 @@
+﻿@model VitaLink.Models.Transferencium
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<h1>Edit</h1>
+
+<h4>Transferencium</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="IdTransferencia" />
+            <div class="form-group">
+                <label asp-for="IdUpa" class="control-label"></label>
+                <select asp-for="IdUpa" class="form-control" asp-items="ViewBag.IdUpa"></select>
+                <span asp-validation-for="IdUpa" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="IdLeito" class="control-label"></label>
+                <select asp-for="IdLeito" class="form-control" asp-items="ViewBag.IdLeito"></select>
+                <span asp-validation-for="IdLeito" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Iniciais" class="control-label"></label>
+                <input asp-for="Iniciais" class="form-control" />
+                <span asp-validation-for="Iniciais" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Idade" class="control-label"></label>
+                <input asp-for="Idade" class="form-control" />
+                <span asp-validation-for="Idade" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Especialidade" class="control-label"></label>
+                <input asp-for="Especialidade" class="form-control" />
+                <span asp-validation-for="Especialidade" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Saturacao" class="control-label"></label>
+                <input asp-for="Saturacao" class="form-control" />
+                <span asp-validation-for="Saturacao" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="FreqCardiaca" class="control-label"></label>
+                <input asp-for="FreqCardiaca" class="form-control" />
+                <span asp-validation-for="FreqCardiaca" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Pressao" class="control-label"></label>
+                <input asp-for="Pressao" class="form-control" />
+                <span asp-validation-for="Pressao" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Score" class="control-label"></label>
+                <input asp-for="Score" class="form-control" />
+                <span asp-validation-for="Score" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Risco" class="control-label"></label>
+                <input asp-for="Risco" class="form-control" />
+                <span asp-validation-for="Risco" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Status" class="control-label"></label>
+                <input asp-for="Status" class="form-control" />
+                <span asp-validation-for="Status" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="CriadoEm" class="control-label"></label>
+                <input asp-for="CriadoEm" class="form-control" />
+                <span asp-validation-for="CriadoEm" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Save" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

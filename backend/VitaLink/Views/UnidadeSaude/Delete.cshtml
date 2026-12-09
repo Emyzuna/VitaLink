@@ -1,0 +1,32 @@
+﻿@model VitaLink.Models.UnidadeSaude
+
+@{
+    ViewData["Title"] = "Excluir Unidade";
+}
+
+<section>
+    <h1>Excluir Unidade de Saúde</h1>
+    <p>Confirma a remoção desta unidade?</p>
+
+    @if (ViewBag.Erro != null)
+    {
+        <p role="alert"><strong>Atenção:</strong> @ViewBag.Erro</p>
+    }
+
+    <dl>
+        <dt>Unidade</dt>
+        <dd>@Model.NomeUnidade</dd>
+
+        <dt>Tipo / Cidade</dt>
+        <dd>@Model.Tipo — @Model.Cidade</dd>
+    </dl>
+    @if (ViewBag.Erro != null)
+    {
+        <p role="alert"><strong>Atenção:</strong> @ViewBag.Erro</p>
+    }
+    <form asp-action="Delete" method="post">
+        <input type="hidden" asp-for="IdUnidade" />
+        <a asp-action="Index">Cancelar</a>
+        <button type="submit">Confirmar Exclusão</button>
+    </form>
+</section>

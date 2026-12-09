@@ -1,0 +1,73 @@
+﻿@model IEnumerable<VitaLink.Models.Leito>
+
+@{
+    ViewData["Title"] = "Index";
+    int posicao = 1;
+}
+
+<div>
+    <h1>Encontre o leito certo</h1>
+    <p>Hospitais ranqueados por compatibilidade e disponibilidade.</p>
+    <p>
+        <a asp-action="Create">Nova solicitação</a>
+    </p>
+</div>
+
+<div>
+    <!-- Coluna Principal: Lista de Leitos/Hospitais -->
+    <div>
+        @foreach (var item in Model)
+        {
+            <div>
+                <div>
+                    <div>
+                        <span>@(posicao)º</span>
+                        <strong>
+                            @Html.DisplayNameFor(model => model.IdHospitalNavigation):
+                            @Html.DisplayFor(modelItem => item.IdHospitalNavigation.IdUnidade)
+                        </strong>
+                        @if (posicao == 1)
+                        {
+                            <span>RECOMENDADO</span>
+                        }
+
+                        <div>
+                            @Html.DisplayNameFor(model => model.Especialidade): @Html.DisplayFor(modelItem => item.Especialidade) |
+                            @Html.DisplayNameFor(model => model.Total): @Html.DisplayFor(modelItem => item.Total)
+                        </div>
+
+                        <div>
+                            <a asp-action="Edit" asp-route-id="@item.IdLeito">Edit</a> |
+                            <a asp-action="Details" asp-route-id="@item.IdLeito">Details</a> |
+                            <a asp-action="Delete" asp-route-id="@item.IdLeito">Delete</a>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h3>@Html.DisplayFor(modelItem => item.Disponiveis)</h3>
+                        <small>@Html.DisplayNameFor(model => model.Disponiveis)</small>
+                    </div>
+                </div>
+            </div>
+            posicao++;
+        }
+    </div>
+
+    <!-- Coluna Lateral: Critérios e Resumo -->
+    <div>
+        <div>
+            <div>
+                <h5>Por que esta ordem?</h5>
+                <p>Critérios da busca</p>
+                <p><strong>01 Especialidade necessária</strong></p>
+                <p>Compatível com a solicitação</p>
+                <p><strong>02 Disponibilidade atual</strong></p>
+                <p>Somente hospitais com vagas</p>
+            </div>
+        </div>
+
+        <a asp-controller="Transferencia" asp-action="Create">
+            Reservar leito selecionado
+        </a>
+    </div>
+</div>

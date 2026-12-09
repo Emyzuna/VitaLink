@@ -1,0 +1,67 @@
+﻿@model IEnumerable<VitaLink.Models.UnidadeSaude>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Visão geral do hospital</h1>
+
+<p>
+    <a asp-action="Create">Nova solicitação</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.NomeUnidade)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Tipo)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Cidade)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <div class="dados">
+        
+        <div class="transferencia">
+            <label>Tranferencias em andamento</label>
+        </div>
+
+        <div class="solicitacaoLeito">
+            <label>Solicitação sem leito</label>
+        </div>
+
+        <div class="pacienteTransito">
+            <label>Pacientes em trânsito</label>
+        </div>
+
+        <div class="admitidoHoje">
+            <label>Adimitos hoje</label>
+        </div>
+
+    </div>
+
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.NomeUnidade)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Tipo)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Cidade)
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.IdUnidade">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.IdUnidade">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.IdUnidade">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

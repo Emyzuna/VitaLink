@@ -1,0 +1,50 @@
+﻿@model VitaLink.Models.Leito
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<h1>Edit</h1>
+
+<h4>Leito</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="IdLeito" />
+            <div class="form-group">
+                <label asp-for="IdHospital" class="control-label"></label>
+                <select asp-for="IdHospital" class="form-control" asp-items="ViewBag.IdHospital"></select>
+                <span asp-validation-for="IdHospital" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Especialidade" class="control-label"></label>
+                <input asp-for="Especialidade" class="form-control" />
+                <span asp-validation-for="Especialidade" class="text-danger"></span>
+            </div>
+            <div>
+                <label asp-for="Total">Total de Leitos</label>
+                <input asp-for="Total" type="number" min="0" required />
+                <span asp-validation-for="Total"></span>
+            </div>
+
+            <div>
+                <label asp-for="Disponiveis">Leitos Disponíveis</label>
+                <input asp-for="Disponiveis" type="number" min="0" required />
+                <span asp-validation-for="Disponiveis"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Save" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

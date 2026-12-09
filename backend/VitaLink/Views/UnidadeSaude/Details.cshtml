@@ -1,0 +1,27 @@
+﻿@model VitaLink.Models.UnidadeSaude
+
+@{
+    ViewData["Title"] = "Detalhes da Unidade";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="vl-card p-4">
+            <h2 class="h4 fw-bold border-bottom pb-3 mb-3">@Model.NomeUnidade</h2>
+            <dl class="row mb-4">
+                <dt class="col-sm-4">ID</dt>
+                <dd class="col-sm-8">#@Model.IdUnidade</dd>
+
+                <dt class="col-sm-4">Tipo</dt>
+                <dd class="col-sm-8">@Model.Tipo</dd>
+
+                <dt class="col-sm-4">Cidade</dt>
+                <dd class="col-sm-8">@Model.Cidade</dd>
+            </dl>
+            <div class="d-flex gap-2">
+                <a asp-action="Edit" asp-route-id="@Model.IdUnidade" class="btn btn-primary">Editar</a>
+                <a asp-action="Index" class="btn btn-outline-secondary">Voltar</a>
+            </div>
+        </div>
+    </div>
+</div>

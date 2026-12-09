@@ -1,0 +1,27 @@
+﻿@model VitaLink.Models.Gestor
+
+@{
+    ViewData["Title"] = "Detalhes do Gestor";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="vl-card p-4">
+            <h2 class="h4 fw-bold border-bottom pb-3 mb-3">@Model.NomeGestor</h2>
+            <dl class="row mb-4">
+                <dt class="col-sm-4">E-mail</dt>
+                <dd class="col-sm-8">@Model.Email</dd>
+
+                <dt class="col-sm-4">Perfil</dt>
+                <dd class="col-sm-8"><span class="badge bg-dark">@Model.Perfil</span></dd>
+
+                <dt class="col-sm-4">Unidade</dt>
+                <dd class="col-sm-8">@(Model.IdUniPresenteNavigation?.NomeUnidade ?? $"Unidade #{Model.IdUniPresente}")</dd>
+            </dl>
+            <div class="d-flex gap-2">
+                <a asp-action="Edit" asp-route-id="@Model.IdGestor" class="btn btn-primary">Editar</a>
+                <a asp-action="Index" class="btn btn-outline-secondary">Voltar</a>
+            </div>
+        </div>
+    </div>
+</div>

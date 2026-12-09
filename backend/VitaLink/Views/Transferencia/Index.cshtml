@@ -1,0 +1,101 @@
+﻿@model IEnumerable<VitaLink.Models.Transferencium>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Transferências</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Iniciais)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Idade)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Especialidade)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Saturacao)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.FreqCardiaca)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Pressao)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Score)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Risco)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Status)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.CriadoEm)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.IdLeitoNavigation)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.IdUpaNavigation)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Iniciais)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Idade)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Especialidade)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Saturacao)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.FreqCardiaca)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Pressao)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Score)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Risco)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Status)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.CriadoEm)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.IdLeitoNavigation.IdLeito)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.IdUpaNavigation.IdUnidade)
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.IdTransferencia">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.IdTransferencia">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.IdTransferencia">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

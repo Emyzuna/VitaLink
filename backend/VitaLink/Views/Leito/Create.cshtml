@@ -1,0 +1,68 @@
+﻿@model VitaLink.Models.Leito
+
+@{
+    ViewData["Title"] = "Cadastrar Bloco de Leitos";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="vl-card p-4">
+            <h2 class="h4 fw-bold border-bottom pb-3 mb-4">Cadastrar Capacidade de Leitos</h2>
+
+            <div id="alertaCapacidade" class="alert alert-danger d-none">
+                A quantidade de leitos disponíveis não pode exceder a capacidade total.
+            </div>
+
+            <form asp-action="Create" method="post" id="formLeitoCreate">
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+                <div class="mb-3">
+                    <label asp-for="IdHospital" class="form-label fw-semibold">Hospital (ID)</label>
+                    <select asp-for="IdHospital" class="form-select" asp-items="ViewBag.IdHospital"></select>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Especialidade" class="form-label fw-semibold">Especialidade</label>
+                    <select asp-for="Especialidade" class="form-select">
+                        <option value="UTI Adulto">UTI Adulto</option>
+                        <option value="Cardiologia">Cardiologia</option>
+                        <option value="Neurologia">Neurologia</option>
+                        <option value="Ortopedia">Ortopedia</option>
+                    </select>
+                </div>
+
+                <div class="row g-3 mb-4">
+                    <div>
+                        <label asp-for="Total">Total de Leitos</label>
+                        <input asp-for="Total" type="number" min="0" required />
+                        <span asp-validation-for="Total"></span>
+                    </div>
+
+                    <div>
+                        <label asp-for="Disponiveis">Leitos Disponíveis</label>
+                        <input asp-for="Disponiveis" type="number" min="0" required />
+                        <span asp-validation-for="Disponiveis"></span>
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-end gap-2">
+                    <a asp-action="Index" class="btn btn-light border">Cancelar</a>
+                    <button type="submit" class="btn btn-success">Salvar Leitos</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        document.getElementById('formLeitoCreate').addEventListener('submit', function (e) {
+            const total = parseInt(document.getElementById('leitoTotal').value) || 0;
+            const disp = parseInt(document.getElementById('leitoDisp').value) || 0;
+            if (disp > total) {
+                e.preventDefault();
+                document.getElementById('alertaCapacidade').classList.remove('d-none');
+            }
+        });
+    </script>
+}

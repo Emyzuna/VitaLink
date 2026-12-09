@@ -1,0 +1,38 @@
+﻿<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - VitaLink</title>
+</head>
+<body>
+    <header>
+        <nav>
+            <a asp-controller="Home" asp-action="Index">VitaLink</a>
+            <ul>
+                <li><a asp-controller="Home" asp-action="Index">Visão geral</a></li>
+                <li><a asp-controller="Transferencia" asp-action="Index">Transferências</a></li>
+                <li><a asp-controller="Leito" asp-action="Index">Leitos</a></li>
+                <li><a asp-controller="UnidadeSaude" asp-action="Index">Unidades</a></li>
+                <li><a asp-controller="Historico" asp-action="Index">Histórico</a></li>
+            </ul>
+
+            @if (User.Identity != null && User.Identity.IsAuthenticated)
+            {
+                <div>
+                    <span>@User.Identity.Name</span>
+                    <form asp-controller="Auth" asp-action="Logout" method="post">
+                        <button type="submit">Sair</button>
+                    </form>
+                </div>
+            }
+        </nav>
+    </header>
+
+    <main role="main">
+        @RenderBody()
+    </main>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

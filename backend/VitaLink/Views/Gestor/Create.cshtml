@@ -1,0 +1,56 @@
+﻿@model VitaLink.Models.Gestor
+
+@{
+    ViewData["Title"] = "Create";
+}
+
+<h1>Create</h1>
+
+<h4>Gestor</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                <label asp-for="IdUniPresente" class="control-label"></label>
+                <select asp-for="IdUniPresente" class ="form-control" asp-items="ViewBag.IdUniPresente"></select>
+            </div>
+            <div class="form-group">
+                <label asp-for="NomeGestor" class="control-label"></label>
+                <input asp-for="NomeGestor" class="form-control" />
+                <span asp-validation-for="NomeGestor" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Email" class="control-label"></label>
+                <input asp-for="Email" class="form-control" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="SenhaHash" class="control-label"></label>
+                <input asp-for="SenhaHash" class="form-control" />
+                <span asp-validation-for="SenhaHash" class="text-danger"></span>
+            </div>
+            <div>
+                <label asp-for="Perfil">Perfil</label>
+                <select asp-for="Perfil" required>
+                    <option value="">Selecione o perfil...</option>
+                    <option value="GestorHospital">Gestor de Hospital</option>
+                    <option value="MedicoUPA">Médico UPA</option>
+                </select>
+                <span asp-validation-for="Perfil"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Create" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

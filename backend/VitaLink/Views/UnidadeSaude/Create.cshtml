@@ -1,0 +1,50 @@
+﻿@model VitaLink.Models.UnidadeSaude
+
+@{
+    ViewData["Title"] = "Nova Unidade de Saúde";
+}
+
+<section>
+    <h1>Nova Unidade de Saúde</h1>
+    <hr />
+
+    <form asp-action="Create" method="post">
+        <div asp-validation-summary="ModelOnly" role="alert"></div>
+
+        <div>
+            <label asp-for="NomeUnidade">Nome da Unidade</label>
+            <input asp-for="NomeUnidade" required />
+            <span asp-validation-for="NomeUnidade"></span>
+        </div>
+
+        <div>
+            <label asp-for="Tipo">Tipo</label>
+            <select asp-for="Tipo" required>
+                <option value="">Selecione o tipo...</option>
+                <option value="UPA">UPA</option>
+                <option value="HOSPITAL">Hospital</option>
+            </select>
+            <span asp-validation-for="Tipo"></span>
+        </div>
+
+        <div>
+            <label asp-for="Cidade">Cidade</label>
+            <input asp-for="Cidade" required />
+            <span asp-validation-for="Cidade"></span>
+        </div>
+
+        <div>
+            <button type="submit">Salvar</button>
+        </div>
+    </form>
+
+    <div>
+        <a asp-action="Index">Voltar para a lista</a>
+    </div>
+</section>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

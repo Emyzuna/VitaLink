@@ -1,0 +1,49 @@
+﻿@model VitaLink.Models.Gestor
+
+@{
+    ViewData["Title"] = "Editar Gestor";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="vl-card p-4">
+            <h2 class="h4 fw-bold border-bottom pb-3 mb-4">Editar Médico / Gestor</h2>
+            <form asp-action="Edit" method="post">
+                <input type="hidden" asp-for="IdGestor" />
+
+                <div class="mb-3">
+                    <label asp-for="NomeGestor" class="form-label fw-semibold">Nome Completo</label>
+                    <input asp-for="NomeGestor" class="form-control" required />
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Email" class="form-label fw-semibold">E-mail</label>
+                    <input asp-for="Email" type="email" class="form-control" required />
+                </div>
+                <div class="mb-3">
+                    <label asp-for="SenhaHash" class="form-label fw-semibold">Senha</label>
+                    <input asp-for="SenhaHash" class="form-control" required />
+                </div>
+                <div class="row g-3 mb-4">
+                    <div>
+                        <label asp-for="Perfil">Perfil</label>
+                        <select asp-for="Perfil" required>
+                            <option value="">Selecione o perfil...</option>
+                            <option value="GestorHospital">Gestor de Hospital</option>
+                            <option value="MedicoUPA">Médico UPA</option>
+                        </select>
+                        <span asp-validation-for="Perfil"></span>
+                    </div>
+                    <div class="col-6">
+                        <label asp-for="IdUniPresente" class="form-label fw-semibold">Unidade (ID)</label>
+                        <select asp-for="IdUniPresente" class="form-select" asp-items="ViewBag.IdUniPresente"></select>
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-end gap-2">
+                    <a asp-action="Index" class="btn btn-light border">Voltar</a>
+                    <button type="submit" class="btn btn-primary">Salvar Alterações</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,135 @@
+﻿@model VitaLink.Models.HomeDashboardViewModel
+@{
+    ViewData["Title"] = "Visão geral";
+}
+
+<section>
+    <header>
+        <p>Rede de urgência / Visão geral</p>
+        <h1>Bom plantão, @Model.PrimeiroNome</h1>
+        <p>Acompanhe a regulação e priorize quem mais precisa.</p>
+        <p>@DateTime.Now.ToString("dddd, dd 'de' MMMM 'de' yyyy") — Rede atualizada às @Model.HorarioAtualizacao</p>
+        <a asp-controller="Transferencia" asp-action="Create">+ Nova solicitação</a>
+    </header>
+
+    <section aria-label="Indicadores">
+        <article>
+            <h2>Transferências em andamento</h2>
+            <p>@Model.TransferenciasEmAndamento.ToString("D2")</p>
+            <small>@Model.AguardamReserva aguardam reserva</small>
+        </article>
+
+        <article>
+            <h2>Solicitações sem leito</h2>
+            <p>@Model.SolicitacoesSemLeito.ToString("D2")</p>
+            <small>Priorize os casos de maior risco</small>
+        </article>
+
+        <article>
+            <h2>Pacientes em trânsito</h2>
+            <p>@Model.PacientesEmTransito.ToString("D2")</p>
+            <small>Cuidado em movimento</small>
+        </article>
+
+        <article>
+            <h2>Admitidos hoje</h2>
+            <p>@Model.AdmitidosHoje.ToString("D2")</p>
+            <small>Transferências concluídas</small>
+        </article>
+    </section>
+
+    @if (Model.SolicitacoesAltoRiscoSemVaga > 0)
+    {
+        <div role="alert">
+            <strong>ATENÇÃO:</strong> @Model.SolicitacoesAltoRiscoSemVaga solicitações de alto risco aguardam uma vaga.
+            <a asp-action="Index" asp-route-status="Solicitado">Ver solicitações</a>
+        </div>
+    }
+
+    <section aria-label="Transferências prioritárias">
+        <h2>Transferências prioritárias</h2>
+        <p>Unidade: @Model.NomeUnidade</p>
+
+        <form method="get" asp-action="Index">
+            <input type="hidden" name="status" value="@Model.StatusSelecionado" />
+            <label for="especialidade">Especialidade</label>
+            <select id="especialidade" name="especialidade" onchange="this.form.submit()">
+                <option value="">Todas as especialidades</option>
+                @foreach (var esp in Model.EspecialidadesDisponiveis)
+                {
+                    <option value="@esp" selected="@(esp == Model.EspecialidadeSelecionada)">@esp</option>
+                }
+            </select>
+        </form>
+
+        <nav aria-label="Filtro por status">
+            <ul>
+                <li>
+                    <a asp-action="Index" asp-route-status="Todas" asp-route-especialidade="@Model.EspecialidadeSelecionada">
+                        Todas (@Model.TotalTodas)
+                    </a>
+                </li>
+                <li>
+                    <a asp-action="Index" asp-route-status="Solicitado" asp-route-especialidade="@Model.EspecialidadeSelecionada">
+                        Solicitado (@Model.TotalSolicitado)
+                    </a>
+                </li>
+                <li>
+                    <a asp-action="Index" asp-route-status="LeitoReservado" asp-route-especialidade="@Model.EspecialidadeSelecionada">
+                        Leito reservado (@Model.TotalLeitoReservado)
+                    </a>
+                </li>
+                <li>
+                    <a asp-action="Index" asp-route-status="EmTransito" asp-route-especialidade="@Model.EspecialidadeSelecionada">
+                        Em trânsito (@Model.TotalEmTransito)
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        @if (!Model.Transferencias.Any())
+        {
+            <p>Nenhuma transferência encontrada para os filtros selecionados.</p>
+        }
+        else
+        {
+            <table>
+                <thead>
+                    <tr>
+                        <th>Paciente / Solicitação</th>
+                        <th>Risco</th>
+                        <th>Especialidade</th>
+                        <th>Destino</th>
+                        <th>Estado</th>
+                        <th>Atualização</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.Transferencias)
+                    {
+                        <tr>
+                            <td>
+                                <strong>@item.Paciente · @item.Idade anos</strong><br />
+                                <small>@item.CodigoSolicitacao</small>
+                            </td>
+                            <td>@item.RiscoLabel</td>
+                            <td>@item.Especialidade</td>
+                            <td>@item.Destino</td>
+                            <td>@item.StatusLabel</td>
+                            <td>
+                                <a asp-controller="Transferencia" asp-action="Edit" asp-route-id="@item.IdTransferencia">
+                                    @item.UltimaAtualizacao
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+
+        <footer>
+            <p>Exibindo @Model.TotalExibidas de @Model.TransferenciasEmAndamento transferências ativas</p>
+            <a asp-controller="Transferencia" asp-action="Index">Abrir todas as transferências</a>
+        </footer>
+    </section>
+</section>
