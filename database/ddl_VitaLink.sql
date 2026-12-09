@@ -23,7 +23,7 @@ CREATE TABLE Gestor (
     Senha_Hash NVARCHAR(255) NOT NULL,
     Perfil NVARCHAR(20) NOT NULL,
     CONSTRAINT fk_Gestor_Unidade FOREIGN KEY (Id_UniPresente) REFERENCES Unidade_Saude(Id_Unidade),
-    CONSTRAINT chk_Gestor_Perfil CHECK (Perfil IN ('MedicoUPA', 'GestorHospital'))
+    CONSTRAINT chk_Gestor_Perfil CHECK (Perfil IN ('MedicoUPA', 'GestorHospital', 'Admin'))
 );
 GO
 
