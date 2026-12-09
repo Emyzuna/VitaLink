@@ -67,6 +67,7 @@ namespace VitaLink.Controllers
         }
 
         [HttpPost("/api/UnidadeSaude")]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> CriarApi([FromBody] UnidadeSaudeRequest request)
         {
             if (request == null ||
@@ -110,6 +111,7 @@ namespace VitaLink.Controllers
         }
 
         [HttpPut("/api/UnidadeSaude/{id}")]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> AtualizarApi(int id, [FromBody] UnidadeSaudeRequest request)
         {
             if (request == null ||
@@ -154,6 +156,7 @@ namespace VitaLink.Controllers
         }
 
         [HttpDelete("/api/UnidadeSaude/{id}")]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> ExcluirApi(int id)
         {
             var unidade = await _context.UnidadeSaudes.FindAsync(id);
