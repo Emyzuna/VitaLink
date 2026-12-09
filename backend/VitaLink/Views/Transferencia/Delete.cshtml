@@ -23,7 +23,10 @@
                 <dt class="col-sm-4">Status Atual</dt>
                 <dd class="col-sm-8">@Model.Status</dd>
             </dl>
-
+            @if (ViewBag.Erro != null)
+            {
+                <p role="alert"><strong>Atenção:</strong> @ViewBag.Erro</p>
+            }
             <form asp-action="Delete" method="post" class="d-flex justify-content-end gap-2">
                 <input type="hidden" asp-for="IdTransferencia" />
                 <a asp-action="Index" class="btn btn-light border">Cancelar</a>

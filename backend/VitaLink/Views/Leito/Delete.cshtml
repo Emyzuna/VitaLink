@@ -20,7 +20,10 @@
                 <dt class="col-sm-5">Vagas</dt>
                 <dd class="col-sm-7">@Model.Disponiveis / @Model.Total</dd>
             </dl>
-
+            @if (ViewBag.Erro != null)
+            {
+                <p role="alert"><strong>Atenção:</strong> @ViewBag.Erro</p>
+            }
             <form asp-action="Delete" method="post" class="d-flex justify-content-end gap-2">
                 <input type="hidden" asp-for="IdLeito" />
                 <a asp-action="Index" class="btn btn-light border">Cancelar</a>

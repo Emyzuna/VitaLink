@@ -20,7 +20,10 @@
                 <dt class="col-sm-5">Data / Hora</dt>
                 <dd class="col-sm-7">@Model.DataHora.ToString("dd/MM/yyyy HH:mm")</dd>
             </dl>
-
+            @if (ViewBag.Erro != null)
+            {
+                <p role="alert"><strong>Atenção:</strong> @ViewBag.Erro</p>
+            }
             <form asp-action="Delete" method="post" class="d-flex justify-content-end gap-2">
                 <input type="hidden" asp-for="IdHistorico" />
                 <a asp-action="Index" class="btn btn-light border">Cancelar</a>

@@ -15,12 +15,14 @@
                     <label asp-for="NomeUnidade" class="form-label fw-semibold">Nome da Unidade</label>
                     <input asp-for="NomeUnidade" class="form-control" required />
                 </div>
-                <div class="mb-3">
-                    <label asp-for="Tipo" class="form-label fw-semibold">Tipo</label>
-                    <select asp-for="Tipo" class="form-select">
+                <div>
+                    <label asp-for="Tipo">Tipo</label>
+                    <select asp-for="Tipo" required>
+                        <option value="">Selecione o tipo...</option>
                         <option value="UPA">UPA</option>
-                        <option value="Hospital">Hospital</option>
+                        <option value="HOSPITAL">Hospital</option>
                     </select>
+                    <span asp-validation-for="Tipo"></span>
                 </div>
                 <div class="mb-4">
                     <label asp-for="Cidade" class="form-label fw-semibold">Cidade</label>

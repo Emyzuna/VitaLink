@@ -24,12 +24,14 @@
                     <input asp-for="SenhaHash" class="form-control" required />
                 </div>
                 <div class="row g-3 mb-4">
-                    <div class="col-6">
-                        <label asp-for="Perfil" class="form-label fw-semibold">Perfil</label>
-                        <select asp-for="Perfil" class="form-select">
-                            <option value="MedicoUPA">MedicoUPA</option>
-                            <option value="GestorHospital">GestorHospital</option>
+                    <div>
+                        <label asp-for="Perfil">Perfil</label>
+                        <select asp-for="Perfil" required>
+                            <option value="">Selecione o perfil...</option>
+                            <option value="GestorHospital">Gestor de Hospital</option>
+                            <option value="MedicoUPA">Médico UPA</option>
                         </select>
+                        <span asp-validation-for="Perfil"></span>
                     </div>
                     <div class="col-6">
                         <label asp-for="IdUniPresente" class="form-label fw-semibold">Unidade (ID)</label>

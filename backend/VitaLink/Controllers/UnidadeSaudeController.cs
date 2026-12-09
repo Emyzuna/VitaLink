@@ -23,9 +23,9 @@ namespace VitaLink.Controllers
         // GET: UnidadeSaude
         public async Task<IActionResult> Index()
         {
-              return _context.UnidadeSaudes != null ? 
-                          View(await _context.UnidadeSaudes.ToListAsync()) :
-                          Problem("Entity set 'VitaLinkContext.UnidadeSaudes'  is null.");
+            return _context.UnidadeSaudes != null
+                ? View(await _context.UnidadeSaudes.ToListAsync())
+                : Problem("Entity set 'VitaLinkContext.UnidadeSaudes' is null.");
         }
 
         // GET: UnidadeSaude/Details/5
@@ -38,6 +38,7 @@ namespace VitaLink.Controllers
 
             var unidadeSaude = await _context.UnidadeSaudes
                 .FirstOrDefaultAsync(m => m.IdUnidade == id);
+
             if (unidadeSaude == null)
             {
                 return NotFound();
@@ -53,17 +54,22 @@ namespace VitaLink.Controllers
         }
 
         // POST: UnidadeSaude/Create
-        // To protect from overposting attacks, enable the specific properties you want to bind to.
-        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create([Bind("IdUnidade,NomeUnidade,Tipo,Cidade")] UnidadeSaude unidadeSaude)
         {
             if (ModelState.IsValid)
             {
-                _context.Add(unidadeSaude);
-                await _context.SaveChangesAsync();
-                return RedirectToAction(nameof(Index));
+                try
+                {
+                    _context.Add(unidadeSaude);
+                    await _context.SaveChangesAsync();
+                    return RedirectToAction(nameof(Index));
+                }
+                catch (DbUpdateException)
+                {
+                    ModelState.AddModelError(string.Empty, "Não foi possível salvar a unidade. Verifique se o Tipo é UPA ou HOSPITAL.");
+                }
             }
             return View(unidadeSaude);
         }
@@ -85,8 +91,6 @@ namespace VitaLink.Controllers
         }
 
         // POST: UnidadeSaude/Edit/5
-        // To protect from overposting attacks, enable the specific properties you want to bind to.
-        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(int id, [Bind("IdUnidade,NomeUnidade,Tipo,Cidade")] UnidadeSaude unidadeSaude)
@@ -102,6 +106,7 @@ namespace VitaLink.Controllers
                 {
                     _context.Update(unidadeSaude);
                     await _context.SaveChangesAsync();
+                    return RedirectToAction(nameof(Index));
                 }
                 catch (DbUpdateConcurrencyException)
                 {
@@ -109,12 +114,12 @@ namespace VitaLink.Controllers
                     {
                         return NotFound();
                     }
-                    else
-                    {
-                        throw;
-                    }
+                    throw;
                 }
-                return RedirectToAction(nameof(Index));
+                catch (DbUpdateException)
+                {
+                    ModelState.AddModelError(string.Empty, "Não foi possível atualizar a unidade. Verifique se o Tipo é UPA ou HOSPITAL.");
+                }
             }
             return View(unidadeSaude);
         }
@@ -129,6 +134,7 @@ namespace VitaLink.Controllers
 
             var unidadeSaude = await _context.UnidadeSaudes
                 .FirstOrDefaultAsync(m => m.IdUnidade == id);
+
             if (unidadeSaude == null)
             {
                 return NotFound();
@@ -144,21 +150,31 @@ namespace VitaLink.Controllers
         {
             if (_context.UnidadeSaudes == null)
             {
-                return Problem("Entity set 'VitaLinkContext.UnidadeSaudes'  is null.");
+                return Problem("Entity set 'VitaLinkContext.UnidadeSaudes' is null.");
             }
+
             var unidadeSaude = await _context.UnidadeSaudes.FindAsync(id);
-            if (unidadeSaude != null)
+            if (unidadeSaude == null)
+            {
+                return RedirectToAction(nameof(Index));
+            }
+
+            try
             {
                 _context.UnidadeSaudes.Remove(unidadeSaude);
+                await _context.SaveChangesAsync();
+                return RedirectToAction(nameof(Index));
             }
-            
-            await _context.SaveChangesAsync();
-            return RedirectToAction(nameof(Index));
+            catch (DbUpdateException)
+            {
+                ViewBag.Erro = "Não é possível excluir esta unidade porque existem gestores, leitos ou transferências vinculados a ela.";
+                return View("Delete", unidadeSaude);
+            }
         }
 
         private bool UnidadeSaudeExists(int id)
         {
-          return (_context.UnidadeSaudes?.Any(e => e.IdUnidade == id)).GetValueOrDefault();
+            return (_context.UnidadeSaudes?.Any(e => e.IdUnidade == id)).GetValueOrDefault();
         }
     }
 }

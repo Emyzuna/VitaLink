@@ -23,7 +23,10 @@ namespace VitaLink.Controllers
         // GET: Historico
         public async Task<IActionResult> Index()
         {
-            var vitaLinkContext = _context.Historicos.Include(h => h.IdGestorNavigation).Include(h => h.IdTransferenciaNavigation);
+            var vitaLinkContext = _context.Historicos
+                .Include(h => h.IdGestorNavigation)
+                .Include(h => h.IdTransferenciaNavigation);
+
             return View(await vitaLinkContext.ToListAsync());
         }
 
@@ -39,6 +42,7 @@ namespace VitaLink.Controllers
                 .Include(h => h.IdGestorNavigation)
                 .Include(h => h.IdTransferenciaNavigation)
                 .FirstOrDefaultAsync(m => m.IdHistorico == id);
+
             if (historico == null)
             {
                 return NotFound();
@@ -50,26 +54,35 @@ namespace VitaLink.Controllers
         // GET: Historico/Create
         public IActionResult Create()
         {
-            ViewData["IdGestor"] = new SelectList(_context.Gestors, "IdGestor", "IdGestor");
-            ViewData["IdTransferencia"] = new SelectList(_context.Transferencia, "IdTransferencia", "IdTransferencia");
+            ViewData["IdGestor"] = new SelectList(_context.Gestors, "IdGestor", "NomeGestor");
+            ViewData["IdTransferencia"] = new SelectList(_context.Transferencia, "IdTransferencia", "Iniciais");
             return View();
         }
 
         // POST: Historico/Create
-        // To protect from overposting attacks, enable the specific properties you want to bind to.
-        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create([Bind("IdHistorico,IdTransferencia,IdGestor,StatusAntigo,StatusNovo,DataHora")] Historico historico)
         {
+            ModelState.Remove("IdGestorNavigation");
+            ModelState.Remove("IdTransferenciaNavigation");
+
             if (ModelState.IsValid)
             {
-                _context.Add(historico);
-                await _context.SaveChangesAsync();
-                return RedirectToAction(nameof(Index));
+                try
+                {
+                    _context.Add(historico);
+                    await _context.SaveChangesAsync();
+                    return RedirectToAction(nameof(Index));
+                }
+                catch (DbUpdateException)
+                {
+                    ModelState.AddModelError(string.Empty, "Não foi possível salvar o registro de histórico.");
+                }
             }
-            ViewData["IdGestor"] = new SelectList(_context.Gestors, "IdGestor", "IdGestor", historico.IdGestor);
-            ViewData["IdTransferencia"] = new SelectList(_context.Transferencia, "IdTransferencia", "IdTransferencia", historico.IdTransferencia);
+
+            ViewData["IdGestor"] = new SelectList(_context.Gestors, "IdGestor", "NomeGestor", historico.IdGestor);
+            ViewData["IdTransferencia"] = new SelectList(_context.Transferencia, "IdTransferencia", "Iniciais", historico.IdTransferencia);
             return View(historico);
         }
 
@@ -86,14 +99,13 @@ namespace VitaLink.Controllers
             {
                 return NotFound();
             }
-            ViewData["IdGestor"] = new SelectList(_context.Gestors, "IdGestor", "IdGestor", historico.IdGestor);
-            ViewData["IdTransferencia"] = new SelectList(_context.Transferencia, "IdTransferencia", "IdTransferencia", historico.IdTransferencia);
+
+            ViewData["IdGestor"] = new SelectList(_context.Gestors, "IdGestor", "NomeGestor", historico.IdGestor);
+            ViewData["IdTransferencia"] = new SelectList(_context.Transferencia, "IdTransferencia", "Iniciais", historico.IdTransferencia);
             return View(historico);
         }
 
         // POST: Historico/Edit/5
-        // To protect from overposting attacks, enable the specific properties you want to bind to.
-        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(int id, [Bind("IdHistorico,IdTransferencia,IdGestor,StatusAntigo,StatusNovo,DataHora")] Historico historico)
@@ -103,12 +115,16 @@ namespace VitaLink.Controllers
                 return NotFound();
             }
 
+            ModelState.Remove("IdGestorNavigation");
+            ModelState.Remove("IdTransferenciaNavigation");
+
             if (ModelState.IsValid)
             {
                 try
                 {
                     _context.Update(historico);
                     await _context.SaveChangesAsync();
+                    return RedirectToAction(nameof(Index));
                 }
                 catch (DbUpdateConcurrencyException)
                 {
@@ -116,15 +132,16 @@ namespace VitaLink.Controllers
                     {
                         return NotFound();
                     }
-                    else
-                    {
-                        throw;
-                    }
+                    throw;
                 }
-                return RedirectToAction(nameof(Index));
+                catch (DbUpdateException)
+                {
+                    ModelState.AddModelError(string.Empty, "Não foi possível atualizar o registro de histórico.");
+                }
             }
-            ViewData["IdGestor"] = new SelectList(_context.Gestors, "IdGestor", "IdGestor", historico.IdGestor);
-            ViewData["IdTransferencia"] = new SelectList(_context.Transferencia, "IdTransferencia", "IdTransferencia", historico.IdTransferencia);
+
+            ViewData["IdGestor"] = new SelectList(_context.Gestors, "IdGestor", "NomeGestor", historico.IdGestor);
+            ViewData["IdTransferencia"] = new SelectList(_context.Transferencia, "IdTransferencia", "Iniciais", historico.IdTransferencia);
             return View(historico);
         }
 
@@ -140,6 +157,7 @@ namespace VitaLink.Controllers
                 .Include(h => h.IdGestorNavigation)
                 .Include(h => h.IdTransferenciaNavigation)
                 .FirstOrDefaultAsync(m => m.IdHistorico == id);
+
             if (historico == null)
             {
                 return NotFound();
@@ -155,21 +173,35 @@ namespace VitaLink.Controllers
         {
             if (_context.Historicos == null)
             {
-                return Problem("Entity set 'VitaLinkContext.Historicos'  is null.");
+                return Problem("Entity set 'VitaLinkContext.Historicos' is null.");
             }
-            var historico = await _context.Historicos.FindAsync(id);
-            if (historico != null)
+
+            var historico = await _context.Historicos
+                .Include(h => h.IdGestorNavigation)
+                .Include(h => h.IdTransferenciaNavigation)
+                .FirstOrDefaultAsync(h => h.IdHistorico == id);
+
+            if (historico == null)
+            {
+                return RedirectToAction(nameof(Index));
+            }
+
+            try
             {
                 _context.Historicos.Remove(historico);
+                await _context.SaveChangesAsync();
+                return RedirectToAction(nameof(Index));
             }
-            
-            await _context.SaveChangesAsync();
-            return RedirectToAction(nameof(Index));
+            catch (DbUpdateException)
+            {
+                ViewBag.Erro = "Não é possível excluir este registro de histórico devido a um vínculo no banco de dados.";
+                return View("Delete", historico);
+            }
         }
 
         private bool HistoricoExists(int id)
         {
-          return (_context.Historicos?.Any(e => e.IdHistorico == id)).GetValueOrDefault();
+            return (_context.Historicos?.Any(e => e.IdHistorico == id)).GetValueOrDefault();
         }
     }
 }

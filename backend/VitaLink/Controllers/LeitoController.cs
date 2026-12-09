@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
@@ -9,6 +10,7 @@ using VitaLink.Models;
 
 namespace VitaLink.Controllers
 {
+    [Authorize]
     public class LeitoController : Controller
     {
         private readonly VitaLinkContext _context;
@@ -36,6 +38,7 @@ namespace VitaLink.Controllers
             var leito = await _context.Leitos
                 .Include(l => l.IdHospitalNavigation)
                 .FirstOrDefaultAsync(m => m.IdLeito == id);
+
             if (leito == null)
             {
                 return NotFound();
@@ -47,24 +50,37 @@ namespace VitaLink.Controllers
         // GET: Leito/Create
         public IActionResult Create()
         {
-            ViewData["IdHospital"] = new SelectList(_context.UnidadeSaudes, "IdUnidade", "IdUnidade");
+            CarregarHospitais();
             return View();
         }
 
         // POST: Leito/Create
-        // To protect from overposting attacks, enable the specific properties you want to bind to.
-        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create([Bind("IdLeito,IdHospital,Especialidade,Total,Disponiveis")] Leito leito)
         {
+            ModelState.Remove("IdHospitalNavigation");
+
+            if (leito.Disponiveis > leito.Total)
+            {
+                ModelState.AddModelError("Disponiveis", "Os leitos disponíveis não podem ser maiores que o total de leitos.");
+            }
+
             if (ModelState.IsValid)
             {
-                _context.Add(leito);
-                await _context.SaveChangesAsync();
-                return RedirectToAction(nameof(Index));
+                try
+                {
+                    _context.Add(leito);
+                    await _context.SaveChangesAsync();
+                    return RedirectToAction(nameof(Index));
+                }
+                catch (DbUpdateException)
+                {
+                    ModelState.AddModelError(string.Empty, "Não foi possível salvar o registro de leitos. Verifique os valores informados.");
+                }
             }
-            ViewData["IdHospital"] = new SelectList(_context.UnidadeSaudes, "IdUnidade", "IdUnidade", leito.IdHospital);
+
+            CarregarHospitais(leito.IdHospital);
             return View(leito);
         }
 
@@ -81,13 +97,12 @@ namespace VitaLink.Controllers
             {
                 return NotFound();
             }
-            ViewData["IdHospital"] = new SelectList(_context.UnidadeSaudes, "IdUnidade", "IdUnidade", leito.IdHospital);
+
+            CarregarHospitais(leito.IdHospital);
             return View(leito);
         }
 
         // POST: Leito/Edit/5
-        // To protect from overposting attacks, enable the specific properties you want to bind to.
-        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(int id, [Bind("IdLeito,IdHospital,Especialidade,Total,Disponiveis")] Leito leito)
@@ -97,12 +112,20 @@ namespace VitaLink.Controllers
                 return NotFound();
             }
 
+            ModelState.Remove("IdHospitalNavigation");
+
+            if (leito.Disponiveis > leito.Total)
+            {
+                ModelState.AddModelError("Disponiveis", "Os leitos disponíveis não podem ser maiores que o total de leitos.");
+            }
+
             if (ModelState.IsValid)
             {
                 try
                 {
                     _context.Update(leito);
                     await _context.SaveChangesAsync();
+                    return RedirectToAction(nameof(Index));
                 }
                 catch (DbUpdateConcurrencyException)
                 {
@@ -110,14 +133,15 @@ namespace VitaLink.Controllers
                     {
                         return NotFound();
                     }
-                    else
-                    {
-                        throw;
-                    }
+                    throw;
                 }
-                return RedirectToAction(nameof(Index));
+                catch (DbUpdateException)
+                {
+                    ModelState.AddModelError(string.Empty, "Não foi possível atualizar o registro de leitos.");
+                }
             }
-            ViewData["IdHospital"] = new SelectList(_context.UnidadeSaudes, "IdUnidade", "IdUnidade", leito.IdHospital);
+
+            CarregarHospitais(leito.IdHospital);
             return View(leito);
         }
 
@@ -132,6 +156,7 @@ namespace VitaLink.Controllers
             var leito = await _context.Leitos
                 .Include(l => l.IdHospitalNavigation)
                 .FirstOrDefaultAsync(m => m.IdLeito == id);
+
             if (leito == null)
             {
                 return NotFound();
@@ -147,21 +172,42 @@ namespace VitaLink.Controllers
         {
             if (_context.Leitos == null)
             {
-                return Problem("Entity set 'VitaLinkContext.Leitos'  is null.");
+                return Problem("Entity set 'VitaLinkContext.Leitos' is null.");
             }
-            var leito = await _context.Leitos.FindAsync(id);
-            if (leito != null)
+
+            var leito = await _context.Leitos
+                .Include(l => l.IdHospitalNavigation)
+                .FirstOrDefaultAsync(l => l.IdLeito == id);
+
+            if (leito == null)
+            {
+                return RedirectToAction(nameof(Index));
+            }
+
+            try
             {
                 _context.Leitos.Remove(leito);
+                await _context.SaveChangesAsync();
+                return RedirectToAction(nameof(Index));
             }
-            
-            await _context.SaveChangesAsync();
-            return RedirectToAction(nameof(Index));
+            catch (DbUpdateException)
+            {
+                ViewBag.Erro = "Não é possível excluir este bloco de leitos porque existem transferências vinculadas a ele.";
+                return View("Delete", leito);
+            }
+        }
+
+        private void CarregarHospitais(int? idHospitalSelecionado = null)
+        {
+            var hospitais = _context.UnidadeSaudes.Where(u => u.Tipo == "HOSPITAL").ToList();
+            if (!hospitais.Any()) hospitais = _context.UnidadeSaudes.ToList();
+
+            ViewData["IdHospital"] = new SelectList(hospitais, "IdUnidade", "NomeUnidade", idHospitalSelecionado);
         }
 
         private bool LeitoExists(int id)
         {
-          return (_context.Leitos?.Any(e => e.IdLeito == id)).GetValueOrDefault();
+            return (_context.Leitos?.Any(e => e.IdLeito == id)).GetValueOrDefault();
         }
     }
 }

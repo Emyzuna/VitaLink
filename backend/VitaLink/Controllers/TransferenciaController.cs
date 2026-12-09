@@ -90,20 +90,27 @@ namespace VitaLink.Controllers
 
             if (ModelState.IsValid)
             {
-                _context.Add(transferencium);
-                await _context.SaveChangesAsync();
-
-                _context.Historicos.Add(new Historico
+                try
                 {
-                    IdTransferencia = transferencium.IdTransferencia,
-                    IdGestor = ObterIdGestorLogado(),
-                    StatusAntigo = null,
-                    StatusNovo = transferencium.Status,
-                    DataHora = DateTime.Now
-                });
-                await _context.SaveChangesAsync();
+                    _context.Add(transferencium);
+                    await _context.SaveChangesAsync();
 
-                return RedirectToAction(nameof(Index));
+                    _context.Historicos.Add(new Historico
+                    {
+                        IdTransferencia = transferencium.IdTransferencia,
+                        IdGestor = ObterIdGestorLogado(),
+                        StatusAntigo = null,
+                        StatusNovo = transferencium.Status,
+                        DataHora = DateTime.Now
+                    });
+                    await _context.SaveChangesAsync();
+
+                    return RedirectToAction(nameof(Index));
+                }
+                catch (DbUpdateException)
+                {
+                    ModelState.AddModelError(string.Empty, "Não foi possível salvar a transferência. Verifique os campos e tente novamente.");
+                }
             }
 
             CarregarDropdowns(transferencium.IdUpa, transferencium.IdLeito);
@@ -199,6 +206,7 @@ namespace VitaLink.Controllers
                     }
 
                     await _context.SaveChangesAsync();
+                    return RedirectToAction(nameof(Index));
                 }
                 catch (DbUpdateConcurrencyException)
                 {
@@ -208,7 +216,10 @@ namespace VitaLink.Controllers
                     }
                     throw;
                 }
-                return RedirectToAction(nameof(Index));
+                catch (DbUpdateException)
+                {
+                    ModelState.AddModelError(string.Empty, "Não foi possível atualizar a transferência. Verifique os valores de Risco, Status e Score.");
+                }
             }
 
             CarregarDropdowns(transferencium.IdUpa, transferencium.IdLeito);
@@ -246,8 +257,17 @@ namespace VitaLink.Controllers
                 return Problem("Entity set 'VitaLinkContext.Transferencia' is null.");
             }
 
-            var transferencium = await _context.Transferencia.FindAsync(id);
-            if (transferencium != null)
+            var transferencium = await _context.Transferencia
+                .Include(t => t.IdLeitoNavigation)
+                .Include(t => t.IdUpaNavigation)
+                .FirstOrDefaultAsync(t => t.IdTransferencia == id);
+
+            if (transferencium == null)
+            {
+                return RedirectToAction(nameof(Index));
+            }
+
+            try
             {
                 if (transferencium.IdLeito.HasValue && transferencium.Status != "Cancelado" && transferencium.Status != "Solicitado")
                 {
@@ -260,9 +280,13 @@ namespace VitaLink.Controllers
 
                 _context.Transferencia.Remove(transferencium);
                 await _context.SaveChangesAsync();
+                return RedirectToAction(nameof(Index));
             }
-
-            return RedirectToAction(nameof(Index));
+            catch (DbUpdateException)
+            {
+                ViewBag.Erro = "Não é possível excluir esta transferência porque existem registros de histórico vinculados a ela.";
+                return View("Delete", transferencium);
+            }
         }
 
         private void CarregarDropdowns(int? idUpaSelecionada = null, int? idLeitoSelecionado = null)
@@ -300,10 +324,10 @@ namespace VitaLink.Controllers
 
             score = Math.Min(score, 100);
 
-            string risco = score >= 75 ? "Emergência"
-                         : score >= 50 ? "Muito Urgente"
-                         : score >= 25 ? "Urgente"
-                         : "Pouco Urgente";
+            string risco = score >= 75 ? "VERMELHO"
+                         : score >= 50 ? "LARANJA"
+                         : score >= 25 ? "AMARELO"
+                         : "VERDE";
 
             return (score, risco);
         }

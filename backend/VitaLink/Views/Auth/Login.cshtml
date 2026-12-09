@@ -1,0 +1,45 @@
+﻿@{
+    Layout = null;
+    ViewData["Title"] = "Login - VitaLink";
+}
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+</head>
+<body>
+    <main>
+        <header>
+            <h1>VitaLink</h1>
+            <p>Conectando o cuidado</p>
+        </header>
+
+        <section>
+            <h2>Acessar plataforma</h2>
+            <p>Entre com suas credenciais da unidade de saúde.</p>
+
+            @if (ViewBag.Erro != null)
+            {
+                <p role="alert">@ViewBag.Erro</p>
+            }
+
+            <form asp-controller="Auth" asp-action="Login" method="post">
+                <div>
+                    <label for="email">E-mail institucional</label>
+                    <input type="email" id="email" name="email" placeholder="nome@vitalink.saude.gov.br" required autofocus />
+                </div>
+
+                <div>
+                    <label for="senha">Senha</label>
+                    <input type="password" id="senha" name="senha" required />
+                </div>
+
+                <button type="submit">Entrar no sistema</button>
+            </form>
+        </section>
+    </main>
+</body>
+</html>

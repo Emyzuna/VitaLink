@@ -63,10 +63,17 @@ namespace VitaLink.Controllers
 
             if (ModelState.IsValid)
             {
-                gestor.SenhaHash = AuthController.GerarSha256(gestor.SenhaHash);
-                _context.Add(gestor);
-                await _context.SaveChangesAsync();
-                return RedirectToAction(nameof(Index));
+                try
+                {
+                    gestor.SenhaHash = AuthController.GerarSha256(gestor.SenhaHash);
+                    _context.Add(gestor);
+                    await _context.SaveChangesAsync();
+                    return RedirectToAction(nameof(Index));
+                }
+                catch (DbUpdateException)
+                {
+                    ModelState.AddModelError(string.Empty, "Não foi possível salvar o gestor. Verifique se o e-mail já existe ou se o perfil é válido.");
+                }
             }
 
             ViewData["IdUniPresente"] = new SelectList(_context.UnidadeSaudes, "IdUnidade", "NomeUnidade", gestor.IdUniPresente);
@@ -119,6 +126,7 @@ namespace VitaLink.Controllers
 
                     _context.Update(gestor);
                     await _context.SaveChangesAsync();
+                    return RedirectToAction(nameof(Index));
                 }
                 catch (DbUpdateConcurrencyException)
                 {
@@ -128,7 +136,10 @@ namespace VitaLink.Controllers
                     }
                     throw;
                 }
-                return RedirectToAction(nameof(Index));
+                catch (DbUpdateException)
+                {
+                    ModelState.AddModelError(string.Empty, "Não foi possível atualizar o gestor. Verifique os dados informados.");
+                }
             }
 
             ViewData["IdUniPresente"] = new SelectList(_context.UnidadeSaudes, "IdUnidade", "NomeUnidade", gestor.IdUniPresente);
@@ -165,14 +176,26 @@ namespace VitaLink.Controllers
                 return Problem("Entity set 'VitaLinkContext.Gestors' is null.");
             }
 
-            var gestor = await _context.Gestors.FindAsync(id);
-            if (gestor != null)
+            var gestor = await _context.Gestors
+                .Include(g => g.IdUniPresenteNavigation)
+                .FirstOrDefaultAsync(g => g.IdGestor == id);
+
+            if (gestor == null)
+            {
+                return RedirectToAction(nameof(Index));
+            }
+
+            try
             {
                 _context.Gestors.Remove(gestor);
                 await _context.SaveChangesAsync();
+                return RedirectToAction(nameof(Index));
             }
-
-            return RedirectToAction(nameof(Index));
+            catch (DbUpdateException)
+            {
+                ViewBag.Erro = "Não é possível excluir este gestor porque existem registros de histórico ou transferências vinculados a ele.";
+                return View("Delete", gestor);
+            }
         }
 
         private bool GestorExists(int id)
