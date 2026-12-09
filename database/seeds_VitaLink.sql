@@ -1,17 +1,18 @@
 USE VitaLink;
 GO
 
--- 1. UNIDADES DE SAÚDE (Gerará Id_Unidade de 1 a 5)
+-- 1. UNIDADES DE SAÃšDE (GerarÃ¡ Id_Unidade de 1 a 5)
 INSERT INTO Unidade_Saude (Nome_Unidade, Tipo, Cidade) VALUES
 ('UPA Zona Norte - Dr. Fernando Franco', 'UPA', 'Aracaju'),
 ('UPA Zona Sul - Nestor Piva', 'UPA', 'Aracaju'),
-('Hospital de Urgência Regional (HUSE)', 'HOSPITAL', 'Aracaju'),
-('Hospital Universitário São Lucas', 'HOSPITAL', 'Aracaju'),
-('Hospital Metropolitano do Coração', 'HOSPITAL', 'Nossa Senhora do Socorro');
+('Hospital de UrgÃªncia Regional (HUSE)', 'HOSPITAL', 'Aracaju'),
+('Hospital UniversitÃ¡rio SÃ£o Lucas', 'HOSPITAL', 'Aracaju'),
+('Hospital Metropolitano do CoraÃ§Ã£o', 'HOSPITAL', 'Nossa Senhora do Socorro');
 GO
 
--- 2. GESTORES (Gerará Id_Gestor de 1 a 5 | Senha hash BCrypt: VitaLink@2026)
+-- 2. GESTORES (GerarÃ¡ Id_Gestor de 1 a 5 | Senha hash BCrypt: VitaLink@2026)
 INSERT INTO Gestor (Id_UniPresente, Nome_Gestor, Email, Senha_Hash, Perfil) VALUES
+(1, 'Administrador VitaLink', 'admin@vitalink.com', 'a665a45920422f9d417e4867efdc4fb8a04a1f3fff1fa07e998e86f7f7a27ae3', 'Admin'),
 (1, 'Dra. Emi Tutubas', 'tutuba.upa@vitalink.com', '$2a$11$rBnK7zQ8X9yW2vL4mN6pOeJ5hG3fD1sA8kL0qW9eR7tY5uI3oP1aK', 'MedicoUPA'),
 (2, 'Dr. Carlos Eduardo Silva', 'carlos.upa@vitalink.com', '$2a$11$rBnK7zQ8X9yW2vL4mN6pOeJ5hG3fD1sA8kL0qW9eR7tY5uI3oP1aK', 'MedicoUPA'),
 (3, 'Enf. Gestor Roberto Lima', 'roberto.huse@vitalink.com', '$2a$11$rBnK7zQ8X9yW2vL4mN6pOeJ5hG3fD1sA8kL0qW9eR7tY5uI3oP1aK', 'GestorHospital'),
@@ -19,16 +20,16 @@ INSERT INTO Gestor (Id_UniPresente, Nome_Gestor, Email, Senha_Hash, Perfil) VALU
 (5, 'Gestor Wallce Junior', 'wall.coracao@vitalink.com', '$2a$11$rBnK7zQ8X9yW2vL4mN6pOeJ5hG3fD1sA8kL0qW9eR7tY5uI3oP1aK', 'GestorHospital');
 GO
 
--- 3. LEITOS (Gerará Id_Leito de 1 a 5)
+-- 3. LEITOS (GerarÃ¡ Id_Leito de 1 a 5)
 INSERT INTO Leito (Id_Hospital, Especialidade, Total, Disponiveis) VALUES
 (3, 'UTI Adulto', 20, 4),
-(3, 'Neurologia', 10, 1), -- Apenas 1 vaga livre (cenário de concorrência)
-(4, 'Ortopedia', 15, 0),  -- Lotado (cenário sem vagas)
+(3, 'Neurologia', 10, 1), -- Apenas 1 vaga livre (cenÃ¡rio de concorrÃªncia)
+(4, 'Ortopedia', 15, 0),  -- Lotado (cenÃ¡rio sem vagas)
 (4, 'UTI Adulto', 12, 2),
 (5, 'Cardiologia', 18, 5);
 GO
 
--- 4. TRANSFERÊNCIAS (Gerará Id_Transferencia de 1 a 5)
+-- 4. TRANSFERÃŠNCIAS (GerarÃ¡ Id_Transferencia de 1 a 5)
 INSERT INTO Transferencia (
     Id_Upa, Id_Leito, Iniciais, Idade, Especialidade, 
     Saturacao, Freq_Cardiaca, Pressao, Score, Risco, Status, Criado_Em
@@ -40,7 +41,7 @@ INSERT INTO Transferencia (
 (1, 4, 'E.F.B.', 75, 'UTI Adulto', 88, 128, 90, 88, 'VERMELHO', 'Admitido', DATEADD(HOUR, -5, GETDATE()));
 GO
 
--- 5. HISTÓRICO DE STATUS
+-- 5. HISTÃ“RICO DE STATUS
 INSERT INTO Historico (Id_Transferencia, Id_Gestor, Status_Antigo, Status_Novo, Data_Hora) VALUES
 (1, 1, NULL, 'Solicitado', DATEADD(HOUR, -3, GETDATE())),
 (1, 1, 'Solicitado', 'LeitoReservado', DATEADD(MINUTE, -175, GETDATE())),
