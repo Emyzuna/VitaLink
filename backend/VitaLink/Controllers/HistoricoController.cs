@@ -20,6 +20,130 @@ namespace VitaLink.Controllers
             _context = context;
         }
 
+        // ==========================================
+        // ENDPOINTS API (JSON) PARA O FRONT-END
+        // ==========================================
+
+        [HttpGet("/api/Historico/hospitais")]
+        public async Task<IActionResult> ListarHospitaisFiltroApi()
+        {
+            var hospitais = await _context.UnidadeSaudes
+                .Where(u => u.Tipo == "HOSPITAL")
+                .OrderBy(u => u.NomeUnidade)
+                .Select(u => new
+                {
+                    idHospital = u.IdUnidade,
+                    nomeHospital = u.NomeUnidade
+                })
+                .ToListAsync();
+
+            return Ok(hospitais);
+        }
+
+        [HttpGet("/api/Historico")]
+        public async Task<IActionResult> ListarHistoricoApi(
+            [FromQuery] string periodo = null,
+            [FromQuery] string status = null,
+            [FromQuery] string especialidade = null,
+            [FromQuery] int? idHospital = null)
+        {
+            var query = _context.Transferencia
+                .Include(t => t.IdUpaNavigation)
+                .Include(t => t.IdLeitoNavigation)
+                    .ThenInclude(l => l.IdHospitalNavigation)
+                .Include(t => t.Historicos)
+                    .ThenInclude(h => h.IdGestorNavigation)
+                .AsQueryable();
+
+            if (!string.IsNullOrWhiteSpace(periodo) && !periodo.Equals("TODOS", StringComparison.OrdinalIgnoreCase))
+            {
+                DateTime agora = DateTime.Now;
+                DateTime dataCorte = periodo.ToUpperInvariant() switch
+                {
+                    "HOJE" => agora.Date,
+                    "7DIAS" => agora.Date.AddDays(-7),
+                    "30DIAS" => agora.Date.AddDays(-30),
+                    _ => DateTime.MinValue
+                };
+
+                if (dataCorte > DateTime.MinValue)
+                {
+                    query = query.Where(t => t.CriadoEm >= dataCorte);
+                }
+            }
+
+            if (!string.IsNullOrWhiteSpace(status) && !status.Equals("TODOS", StringComparison.OrdinalIgnoreCase))
+            {
+                query = query.Where(t => t.Status == status);
+            }
+
+            if (!string.IsNullOrWhiteSpace(especialidade) && !especialidade.Equals("TODAS", StringComparison.OrdinalIgnoreCase))
+            {
+                query = query.Where(t => t.Especialidade == especialidade);
+            }
+
+            if (idHospital.HasValue && idHospital.Value > 0)
+            {
+                query = query.Where(t => t.IdLeitoNavigation != null && t.IdLeitoNavigation.IdHospital == idHospital.Value);
+            }
+
+            var transferencias = await query
+                .OrderByDescending(t => t.CriadoEm)
+                .ToListAsync();
+
+            var resultado = transferencias.Select(t =>
+            {
+                var eventosOrdenados = t.Historicos
+                    .OrderBy(h => h.DataHora)
+                    .ThenBy(h => h.IdHistorico)
+                    .Select(h => new
+                    {
+                        idHistorico = h.IdHistorico,
+                        statusAntigo = h.StatusAntigo,
+                        statusNovo = h.StatusNovo,
+                        dataHora = h.DataHora,
+                        nomeGestor = h.IdGestorNavigation != null
+                            ? h.IdGestorNavigation.NomeGestor
+                            : "Sistema VitaLink"
+                    })
+                    .ToList();
+
+                DateTime ultimaAtualizacao = eventosOrdenados.Any()
+                    ? eventosOrdenados.Last().dataHora
+                    : t.CriadoEm;
+
+                return new
+                {
+                    idTransferencia = t.IdTransferencia,
+                    codigoSolicitacao = $"VT-{t.CriadoEm.Year}-{t.IdTransferencia:D4}",
+                    paciente = t.Iniciais,
+                    idade = t.Idade,
+                    especialidade = t.Especialidade,
+                    saturacao = t.Saturacao,
+                    freqCardiaca = t.FreqCardiaca,
+                    pressao = t.Pressao,
+                    score = t.Score,
+                    risco = t.Risco,
+                    status = t.Status,
+                    upaOrigem = t.IdUpaNavigation != null ? t.IdUpaNavigation.NomeUnidade : "UPA",
+                    hospitalDestino = t.IdLeitoNavigation != null && t.IdLeitoNavigation.IdHospitalNavigation != null
+                        ? t.IdLeitoNavigation.IdHospitalNavigation.NomeUnidade
+                        : null,
+                    criadoEm = t.CriadoEm,
+                    ultimaAtualizacao,
+                    eventos = eventosOrdenados
+                };
+            })
+            .OrderByDescending(x => x.ultimaAtualizacao)
+            .ToList();
+
+            return Ok(resultado);
+        }
+
+        // ==========================================
+        // ROTAS MVC ORIGINAIS
+        // ==========================================
+
         // GET: Historico
         public async Task<IActionResult> Index()
         {

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VitaLink — Acesso à Plataforma</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+    <div class="login-split">
+        <!-- PAINEL ESQUERDO (INSTITUCIONAL) -->
+        <aside class="login-left">
+            <div class="login-left-top">
+                <div class="brand-logo">
+                    <span class="brand-icon">+</span>
+                    <span class="brand-name">VitaLink</span>
+                </div>
+            </div>
+
+            <div class="login-left-center">
+                <span class="login-left-kicker">REDE DE URGÊNCIA E EMERGÊNCIA</span>
+                <h1 class="login-hero-heading">
+                    O cuidado não<br />pode esperar.
+                </h1>
+                <p class="login-hero-desc">
+                    Da solicitação ao leito certo. Conecte sua unidade a uma rede de cuidado mais ágil e integrada.
+                </p>
+
+                <!-- CARTÃO DE FLUXO (01 - 02 - 03) -->
+                <div class="flow-card">
+                    <span class="flow-card-kicker">UM FLUXO. MAIS CONTINUIDADE.</span>
+
+                    <div class="flow-steps">
+                        <div class="flow-step">
+                            <span class="flow-badge">01</span>
+                            <div class="flow-step-text">
+                                <strong>Triagem clínica</strong>
+                                <span>Priorize o paciente com apoio de dados.</span>
+                            </div>
+                        </div>
+
+                        <div class="flow-step active">
+                            <span class="flow-badge">02</span>
+                            <div class="flow-step-text">
+                                <strong>Vaga compatível</strong>
+                                <span>Encontre disponibilidade na rede.</span>
+                            </div>
+                        </div>
+
+                        <div class="flow-step">
+                            <span class="flow-badge">03</span>
+                            <div class="flow-step-text">
+                                <strong>Transferência rastreável</strong>
+                                <span>Acompanhe cada etapa do cuidado.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="login-security-note">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                        <polyline points="9 12 11 14 15 10"></polyline>
+                    </svg>
+                    <span>Acesso por perfil. Informação com responsabilidade.</span>
+                </div>
+            </div>
+
+            <footer class="login-left-footer">
+                <span>VitaLink © 2026</span>
+                <span>Protótipo com dados fictícios</span>
+            </footer>
+        </aside>
+
+        <!-- PAINEL DIREITO (FORMULÁRIO DE LOGIN) -->
+        <main class="login-right">
+            <div class="login-right-inner">
+                <header class="login-form-header">
+                    <span class="login-kicker">ACESSO À PLATAFORMA</span>
+                    <h2>Bem-vindo ao VitaLink</h2>
+                    <p>Entre com suas credenciais institucionais.</p>
+                </header>
+
+                <div class="login-info-box">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                    </svg>
+                    <span>Seu perfil e sua unidade são identificados no acesso.</span>
+                </div>
+
+                <form id="form-login" class="login-form">
+                    <div class="form-group">
+                        <label for="email">E-mail institucional</label>
+                        <input
+                            type="email"
+                            id="email"
+                            class="form-input login-input"
+                            placeholder="nome@instituicao.saude.br"
+                            autocomplete="username"
+                            required
+                        />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="senha">Senha</label>
+                        <div class="password-wrap">
+                            <input
+                                type="password"
+                                id="senha"
+                                class="form-input login-input"
+                                placeholder="Digite sua senha"
+                                autocomplete="current-password"
+                                required
+                            />
+                            <button
+                                type="button"
+                                id="btn-toggle-senha"
+                                class="btn-eye"
+                                aria-label="Mostrar ou ocultar senha"
+                                title="Mostrar ou ocultar senha"
+                            >
+                                <svg id="icon-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                    <circle cx="12" cy="12" r="3"></circle>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="mensagem-erro" class="login-error" role="alert" hidden></div>
+
+                    <button type="submit" id="btn-entrar" class="btn-primary btn-login-submit">
+                        Entrar na plataforma
+                    </button>
+                </form>
+
+                <div class="login-help-block">
+                    <span>Precisa de acesso?</span>
+                    <a href="#contato-admin" id="link-ajuda-acesso">Fale com o administrador da sua unidade.</a>
+                </div>
+
+                <div class="login-divider"></div>
+
+                <div class="login-confidentiality">
+                    <p>Acesso restrito a profissionais autorizados.</p>
+                    <p>Dados clínicos devem ser tratados com confidencialidade.</p>
+                </div>
+            </div>
+
+            <footer class="login-right-footer">
+                Ambiente de demonstração · Sem dados reais de pacientes
+            </footer>
+        </main>
+    </div>
+
+    <script type="module" src="js/login.js"></script>
+</body>
+</html>

@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VitaLink — Visão Geral</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+    <div class="app-layout">
+        <!-- BARRA LATERAL -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <div class="brand-logo">
+                    <span class="brand-icon">+</span>
+                    <span class="brand-name">VitaLink</span>
+                </div>
+                <span class="brand-tagline">CONECTANDO O CUIDADO</span>
+            </div>
+
+            <div class="sidebar-divider"></div>
+
+            <nav class="sidebar-nav">
+                <span class="nav-section-label" id="label-area">ÁREA DA REDE</span>
+
+                <a href="dashboard.html" class="nav-item active">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+                        <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+                        <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+                        <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+                    </svg>
+                    <span>Visão geral</span>
+                </a>
+
+                <a href="nova-solicitacao.html" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                    </svg>
+                    <span>Nova solicitação</span>
+                </a>
+
+                <a href="transferencias.html" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="17 1 21 5 17 9"></polyline>
+                        <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
+                        <polyline points="7 23 3 19 7 15"></polyline>
+                        <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
+                    </svg>
+                    <span>Transferências</span>
+                </a>
+
+                <a href="leitos.html" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M2 4v16"></path>
+                        <path d="M2 8h18a2 2 0 0 1 2 2v10"></path>
+                        <path d="M2 17h20"></path>
+                        <path d="M6 8v9"></path>
+                    </svg>
+                    <span>Leitos</span>
+                </a>
+
+                <a href="unidades.html" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M3 21h18"></path>
+                        <path d="M5 21V7l8-4v18"></path>
+                        <path d="M19 21V11l-6-4"></path>
+                    </svg>
+                    <span>Unidades</span>
+                </a>
+
+                <a href="historico.html" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <polyline points="12 6 12 12 16 14"></polyline>
+                    </svg>
+                    <span>Histórico</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="unit-card">
+                    <span class="unit-label">UNIDADE CONECTADA</span>
+                    <strong class="unit-name" id="unidade-conectada">Carregando unidade...</strong>
+                    <div class="unit-status">
+                        <span class="status-dot"></span>
+                        <span>Conexão em tempo real</span>
+                    </div>
+                </div>
+
+                <div class="version-bar">
+                    <span>VitaLink · MVP</span>
+                    <span>v.1.0</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- ÁREA PRINCIPAL -->
+        <div class="main-wrapper">
+            <!-- TOPO / BREADCRUMB -->
+            <header class="topbar">
+                <div class="breadcrumb">
+                    <span>Rede de urgência</span>
+                    <span class="breadcrumb-sep">/</span>
+                    <strong>Visão geral</strong>
+                </div>
+
+                <div class="topbar-actions">
+                    <div class="user-info">
+                        <strong id="usuario-nome">Carregando...</strong>
+                        <span id="usuario-perfil">Regulação</span>
+                    </div>
+                    <button type="button" id="btn-sair" class="btn-logout" title="Encerrar sessão">
+                        Sair
+                    </button>
+                </div>
+            </header>
+
+            <!-- CONTEÚDO DO PAINEL -->
+            <main class="content">
+                <!-- CABEÇALHO DE BOAS-VINDAS -->
+                <section class="page-header">
+                    <div>
+                        <h1 id="saudacao-plantao">Bom plantão</h1>
+                        <p class="page-subtitle">Acompanhe a regulação e prioritize quem mais precisa.</p>
+                        <span class="page-date" id="data-atual">--</span>
+                    </div>
+
+                    <div class="page-header-right">
+                        <a href="nova-solicitacao.html" class="btn-primary">+ Nova solicitação</a>
+                        <div class="sync-badge">
+                            <span class="status-dot"></span>
+                            <span id="hora-atualizacao">Rede atualizada às --:--</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 4 CARDS DE INDICADORES (KPIs) -->
+                <section class="kpi-grid">
+                    <article class="kpi-card">
+                        <span class="kpi-title">Transferências em andamento</span>
+                        <strong class="kpi-value kpi-dark" id="kpi-andamento">00</strong>
+                        <span class="kpi-foot" id="kpi-andamento-sub">0 aguardam reserva</span>
+                    </article>
+
+                    <article class="kpi-card">
+                        <span class="kpi-title">Solicitações sem leito</span>
+                        <strong class="kpi-value kpi-amber" id="kpi-sem-leito">00</strong>
+                        <span class="kpi-foot">Priorize os casos de maior risco</span>
+                    </article>
+
+                    <article class="kpi-card">
+                        <span class="kpi-title">Pacientes em trânsito</span>
+                        <strong class="kpi-value kpi-blue" id="kpi-transito">00</strong>
+                        <span class="kpi-foot">Cuidado em movimento</span>
+                    </article>
+
+                    <article class="kpi-card">
+                        <span class="kpi-title">Admitidos hoje</span>
+                        <strong class="kpi-value kpi-teal" id="kpi-admitidos">00</strong>
+                        <span class="kpi-foot">Transferências concluídas</span>
+                    </article>
+                </section>
+
+                <!-- BANNER DE ALERTA DE ALTO RISCO -->
+                <section class="alert-banner" id="banner-alerta" hidden>
+                    <div class="alert-banner-left">
+                        <span class="alert-tag">ATENÇÃO</span>
+                        <p id="texto-alerta">0 solicitações de alto risco aguardam uma vaga. Revise a fila de regulação.</p>
+                    </div>
+                    <a href="transferencias.html" class="alert-link">Ver solicitações →</a>
+                </section>
+
+                <!-- TABELA DE TRANSFERÊNCIAS PRIORITÁRIAS -->
+                <section class="panel-card">
+                    <div class="panel-header">
+                        <div>
+                            <h2>Transferências prioritárias</h2>
+                            <p>Visão das solicitações mais recentes da unidade</p>
+                        </div>
+
+                        <select id="filtro-especialidade" class="select-filter" aria-label="Filtrar por especialidade">
+                            <option value="TODAS">Todas as especialidades</option>
+                        </select>
+                    </div>
+
+                    <!-- ABAS DE STATUS -->
+                    <div class="tabs-bar" role="tablist">
+                        <button type="button" class="tab-btn active" data-status="TODAS">
+                            Todas (<span id="count-todas">0</span>)
+                        </button>
+                        <button type="button" class="tab-btn" data-status="SOLICITADO">
+                            Solicitado (<span id="count-solicitado">0</span>)
+                        </button>
+                        <button type="button" class="tab-btn" data-status="RESERVADO">
+                            Leito reservado (<span id="count-reservado">0</span>)
+                        </button>
+                        <button type="button" class="tab-btn" data-status="EM_TRANSITO">
+                            Em trânsito (<span id="count-transito">0</span>)
+                        </button>
+                    </div>
+
+                    <!-- TABELA -->
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>PACIENTE / SOLICITAÇÃO</th>
+                                    <th>RISCO</th>
+                                    <th>ESPECIALIDADE</th>
+                                    <th>DESTINO</th>
+                                    <th>ESTADO</th>
+                                    <th class="text-right">ATUALIZAÇÃO</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tabela-transferencias">
+                                <tr>
+                                    <td colspan="6" class="empty-row">Carregando transferências da rede...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="panel-footer">
+                        <span id="resumo-exibicao">Exibindo 0 de 0 transferências ativas</span>
+                        <a href="transferencias.html" class="panel-footer-link">Abrir todas as transferências →</a>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <script type="module" src="js/dashboard.js"></script>
+</body>
+</html> 
