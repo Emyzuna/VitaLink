@@ -97,9 +97,9 @@ async function cadastrarGestor() {
     const payload = {
         nomeGestor,
         email,
-        senhaHash: senha,
+        senha,
         perfil,
-        idUniPresente
+        idUnidade: idUniPresente
     };
 
     try {
