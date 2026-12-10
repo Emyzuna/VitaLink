@@ -20,7 +20,7 @@ Na rede de urgência e emergência, a transferência de pacientes críticos de U
 O **VitaLink** resolve esse problema conectando **Médicos Reguladores (UPAs)** e **Gestores de Leitos (Hospitais)** em um fluxo digital unificado, com classificação automática de risco clínico (inspirada no Protocolo de Manchester), ranqueamento inteligente de vagas compatíveis e bloqueio atômico de leitos para evitar conflitos de reserva.
 
 ### 🎯 Principais Funcionalidades (MVP)
-- **RF01 — Autenticação e Controle de Acesso (RBAC):** Login seguro via JWT com perfis distintos (`MedicoUPA` e `GestorHospital`).
+- **RF01 — Autenticação e Controle de Acesso (RBAC):** Login seguro via JWT com perfis distintos (`MedicoUPA`, `GestorHospital` e `Admin`), incluindo painel administrativo exclusivo para cadastro, edição e exclusão de gestores.
 - **RF02 — Gestão de Capacidade Hospitalar:** Atualização em tempo real de leitos totais e disponíveis por especialidade (UTI Adulto, Cardiologia, Neurologia, Ortopedia).
 - **RF03 — Triagem Automática e Reserva Atômica:** Cálculo automático do *Score de Gravidade* (0 a 100) a partir dos sinais vitais (Saturação O₂, Frequência Cardíaca e Pressão Sistólica), ranqueamento de hospitais compatíveis e reserva transacional da vaga.
 - **RF04 — Rastreabilidade e Monitoramento:** Máquina de estados auditável (`Solicitado` → `LeitoReservado` → `EmTransito` → `Admitido` ou `Cancelado`) com linha do tempo detalhada e indicadores de ocupação.
