@@ -103,6 +103,64 @@ namespace VitaLink.Controllers
             }
         }
 
+        [HttpPut("/api/Gestor/{id}")]
+        [Authorize(Roles = "Admin")]
+        public async Task<IActionResult> AtualizarApi(int id, [FromBody] NovoGestorRequest request)
+        {
+            if (request == null)
+                return BadRequest("Nenhum dado foi enviado.");
+
+            var gestor = await _context.Gestors.FindAsync(id);
+            if (gestor == null)
+                return NotFound("Gestor não encontrado.");
+
+            string nome = request.NomeGestor?.Trim();
+            string email = request.Email?.Trim().ToLowerInvariant();
+            string senha = request.Senha?.Trim();
+            string perfil = request.Perfil?.Trim();
+            int idUnidade = request.IdUnidade;
+
+            if (string.IsNullOrWhiteSpace(nome) ||
+                string.IsNullOrWhiteSpace(email) ||
+                string.IsNullOrWhiteSpace(perfil) ||
+                idUnidade <= 0)
+            {
+                return BadRequest("Nome, e-mail, perfil e unidade são obrigatórios.");
+            }
+
+            if (perfil != "MedicoUPA" && perfil != "GestorHospital" && perfil != "Admin")
+            {
+                return BadRequest("Perfil inválido.");
+            }
+
+            bool emailEmUso = await _context.Gestors.AnyAsync(g => g.Email.ToLower() == email && g.IdGestor != id);
+            if (emailEmUso)
+            {
+                return BadRequest("Já existe outro gestor cadastrado com este e-mail.");
+            }
+
+            gestor.NomeGestor = nome;
+            gestor.Email = email;
+            gestor.Perfil = perfil;
+            gestor.IdUniPresente = idUnidade;
+
+            // Só altera a senha se o Admin digitar uma nova no modal
+            if (!string.IsNullOrWhiteSpace(senha))
+            {
+                gestor.SenhaHash = AuthController.GerarSha256(senha);
+            }
+
+            try
+            {
+                await _context.SaveChangesAsync();
+                return Ok(new { mensagem = "Gestor atualizado com sucesso." });
+            }
+            catch (DbUpdateException)
+            {
+                return StatusCode(500, "Erro ao atualizar os dados do gestor no banco.");
+            }
+        }
+
         [HttpDelete("/api/Gestor/{id}")]
         [Authorize(Roles = "Admin")]
         public async Task<IActionResult> ExcluirApi(int id)

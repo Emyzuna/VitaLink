@@ -14,6 +14,11 @@ document.addEventListener("DOMContentLoaded", async () => {
             navNovoGestor.hidden = usuario.perfil !== "Admin";
         }
 
+        const navGerenciar = document.getElementById("nav-gerenciar-gestores");
+        if (navGerenciar) {
+            navGerenciar.hidden = usuario.perfil !== "Admin";
+        }
+
         // 2. Se estiver no historico.html (ou outra página), encerra aqui sem redirecionar
         if (!isPaginaNovoGestor) return;
 
