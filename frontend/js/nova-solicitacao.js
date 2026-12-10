@@ -91,26 +91,41 @@ function configurarEventos() {
 }
 
 function calcularTriagemLocal(saturacao, freqCardiaca, pressao) {
-    let score = 10;
+    let pontosSat = 0;
+    let pontosFc = 0;
+    let pontosPas = 0;
 
+    // 1. Saturação de O₂ (Normal: >= 95% | Moderado: 90% | Crítico: <= 85%)
     if (!Number.isNaN(saturacao)) {
-        if (saturacao < 90) score += 45;
-        else if (saturacao <= 93) score += 25;
+        if (saturacao <= 85) {
+            pontosSat = 100;
+        } else if (saturacao < 95) {
+            pontosSat = Math.round(((95 - saturacao) / (95 - 85)) * 100);
+        }
     }
 
     if (!Number.isNaN(freqCardiaca)) {
-        if (freqCardiaca > 130 || freqCardiaca < 45) score += 25;
-        else if (freqCardiaca > 110) score += 15;
+        if (freqCardiaca <= 40 || freqCardiaca >= 150) {
+            pontosFc = 100;
+        } else if (freqCardiaca < 60) {
+            pontosFc = Math.round(((60 - freqCardiaca) / (60 - 40)) * 100);
+        } else if (freqCardiaca > 100) {
+            pontosFc = Math.round(((freqCardiaca - 100) / (150 - 100)) * 100);
+        }
     }
 
     if (!Number.isNaN(pressao)) {
-        if (pressao < 90 || pressao > 200) score += 20;
-        else if (pressao < 100 || pressao > 160) score += 10;
+        if (pressao <= 75 || pressao >= 220) {
+            pontosPas = 100;
+        } else if (pressao < 100) {
+            pontosPas = Math.round(((100 - pressao) / (100 - 75)) * 100);
+        } else if (pressao > 140) {
+            pontosPas = Math.round(((pressao - 140) / (220 - 140)) * 100);
+        }
     }
 
-    return Math.min(score, 100);
+    return Math.min(pontosSat + pontosFc + pontosPas, 100);
 }
-
 function obterClassificacaoRisco(score) {
     if (score >= 75) return { label: "Alto risco", classe: "risk-pill-high", cor: "#b84228" };
     if (score >= 50) return { label: "Risco moderado", classe: "risk-pill-medium", cor: "#c26a19" };

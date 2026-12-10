@@ -547,25 +547,36 @@ namespace VitaLink.Controllers
             ViewData["IdLeito"] = new SelectList(leitos, "IdLeito", "Descricao", idLeitoSelecionado);
         }
 
-        private static (int score, string risco) CalcularTriagem(int saturacao, int freqCardiaca, int pressao)
+        private static (int score, string risco) CalcularTriagem(int spo2, int fc, int pas)
         {
-            int score = 10;
+            int pontosSat = 0;
+            int pontosFc = 0;
+            int pontosPas = 0;
 
-            if (saturacao < 90) score += 45;
-            else if (saturacao <= 93) score += 25;
+            if (spo2 <= 85)
+                pontosSat = 100;
+            else if (spo2 < 95)
+                pontosSat = (int)Math.Round(((95.0 - spo2) / (95.0 - 85.0)) * 100.0);
 
-            if (freqCardiaca > 130 || freqCardiaca < 45) score += 25;
-            else if (freqCardiaca > 110) score += 15;
+            if (fc <= 40 || fc >= 150)
+                pontosFc = 100;
+            else if (fc < 60)
+                pontosFc = (int)Math.Round(((60.0 - fc) / (60.0 - 40.0)) * 100.0);
+            else if (fc > 100)
+                pontosFc = (int)Math.Round(((fc - 100.0) / (150.0 - 100.0)) * 100.0);
 
-            if (pressao < 90 || pressao > 200) score += 20;
-            else if (pressao < 100 || pressao > 160) score += 10;
+            if (pas <= 75 || pas >= 220)
+                pontosPas = 100;
+            else if (pas < 100)
+                pontosPas = (int)Math.Round(((100.0 - pas) / (100.0 - 75.0)) * 100.0);
+            else if (pas > 140)
+                pontosPas = (int)Math.Round(((pas - 140.0) / (220.0 - 140.0)) * 100.0);
 
-            score = Math.Min(score, 100);
+            int score = Math.Min(pontosSat + pontosFc + pontosPas, 100);
 
             string risco = score >= 75 ? "VERMELHO"
                          : score >= 50 ? "LARANJA"
-                         : score >= 25 ? "AMARELO"
-                         : "VERDE";
+                         : "AMARELO";
 
             return (score, risco);
         }
