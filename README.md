@@ -115,8 +115,11 @@ cd VitaLink
 <img width="1041" height="750" alt="Histórico de Transferência" src="https://github.com/Emyzuna/VitaLink/blob/main/docs/prints/Hist%C3%B3rico%20de%20Transfer%C3%AAncia.png" />
 
 **7. Tela — Adicionar Gestor:**
-<img width="1041" height="750" alt="Histórico de Transferência" src="https://github.com/Emyzuna/VitaLink/blob/develop/docs/prints/tela-gestor.jpg?raw=true" />
+<img width="1041" height="750" alt="tela-gestor" src="https://github.com/Emyzuna/VitaLink/blob/develop/docs/prints/tela-gestor.jpg?raw=true" />
 
+**8. Tela — Lista de Gestores:**
+<img width="1041" height="750" alt="tela-ListaGestor" src="https://github.com/Emyzuna/VitaLink/blob/develop/docs/prints/tela-ListaGestor.jpg?raw=true" />
+<img width="1041" height="750" alt="tela-ListaGestor-Atencao" src="https://github.com/Emyzuna/VitaLink/blob/develop/docs/prints/tela-ListaGestor-Atencao.jpg?raw=true" />
 
 
 ---
