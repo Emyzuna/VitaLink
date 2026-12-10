@@ -21,6 +21,244 @@ namespace VitaLink.Controllers
             _context = context;
         }
 
+        // ==========================================
+        // ENDPOINTS API (JSON) PARA O FRONT-END
+        // ==========================================
+
+        [HttpGet("/api/Transferencia")]
+        public async Task<IActionResult> ListarApi([FromQuery] string status = null, [FromQuery] string especialidade = null)
+        {
+            var query = _context.Transferencia
+                .Include(t => t.IdUpaNavigation)
+                .Include(t => t.IdLeitoNavigation)
+                    .ThenInclude(l => l.IdHospitalNavigation)
+                .Include(t => t.Historicos)
+                .AsQueryable();
+
+            if (!string.IsNullOrWhiteSpace(status) && !status.Equals("Todas", StringComparison.OrdinalIgnoreCase))
+            {
+                query = query.Where(t => t.Status == status);
+            }
+
+            if (!string.IsNullOrWhiteSpace(especialidade) && !especialidade.Equals("Todas", StringComparison.OrdinalIgnoreCase))
+            {
+                query = query.Where(t => t.Especialidade == especialidade);
+            }
+
+            var lista = await query
+                .OrderByDescending(t => t.Score)
+                .ThenByDescending(t => t.CriadoEm)
+                .Select(t => new
+                {
+                    idTransferencia = t.IdTransferencia,
+                    codigoSolicitacao = $"VT-{t.CriadoEm.Year}-{t.IdTransferencia:D4}",
+                    paciente = t.Iniciais,
+                    idade = t.Idade,
+                    especialidade = t.Especialidade,
+                    saturacao = t.Saturacao,
+                    freqCardiaca = t.FreqCardiaca,
+                    pressao = t.Pressao,
+                    score = t.Score,
+                    risco = t.Risco,
+                    status = t.Status,
+                    upaOrigem = t.IdUpaNavigation != null ? t.IdUpaNavigation.NomeUnidade : "UPA",
+                    hospitalDestino = t.IdLeitoNavigation != null && t.IdLeitoNavigation.IdHospitalNavigation != null
+                        ? t.IdLeitoNavigation.IdHospitalNavigation.NomeUnidade
+                        : null,
+                    criadoEm = t.CriadoEm
+                })
+                .ToListAsync();
+
+            return Ok(lista);
+        }
+
+        [HttpGet("/api/Transferencia/leitos-disponiveis")]
+        public async Task<IActionResult> ListarLeitosDisponiveisApi([FromQuery] string especialidade = null)
+        {
+            var query = _context.Leitos
+                .Include(l => l.IdHospitalNavigation)
+                .Where(l => l.Disponiveis > 0)
+                .AsQueryable();
+
+            if (!string.IsNullOrWhiteSpace(especialidade))
+            {
+                query = query.Where(l => l.Especialidade.ToLower() == especialidade.Trim().ToLower());
+            }
+
+            var leitos = await query
+                .OrderByDescending(l => l.Disponiveis)
+                .Select(l => new
+                {
+                    idLeito = l.IdLeito,
+                    idHospital = l.IdHospital,
+                    nomeHospital = l.IdHospitalNavigation != null ? l.IdHospitalNavigation.NomeUnidade : "Hospital",
+                    cidade = l.IdHospitalNavigation != null ? l.IdHospitalNavigation.Cidade : "",
+                    especialidade = l.Especialidade,
+                    disponiveis = l.Disponiveis,
+                    total = l.Total
+                })
+                .ToListAsync();
+
+            return Ok(leitos);
+        }
+
+        [HttpPost("/api/Transferencia")]
+        public async Task<IActionResult> CriarTransferenciaApi([FromBody] NovaTransferenciaRequest request)
+        {
+            if (request == null ||
+                string.IsNullOrWhiteSpace(request.Paciente) ||
+                request.Idade <= 0 ||
+                string.IsNullOrWhiteSpace(request.Especialidade))
+            {
+                return BadRequest("Preencha os dados obrigatórios do paciente e a especialidade.");
+            }
+
+            int idUpa = await ResolverIdUpaAsync(request.IdUpa);
+            if (idUpa <= 0)
+            {
+                return BadRequest("Nenhuma UPA solicitante válida encontrada no sistema.");
+            }
+
+            var (score, risco) = CalcularTriagem(request.Saturacao, request.FreqCardiaca, request.Pressao);
+            string statusInicial = request.IdLeito.HasValue ? "LeitoReservado" : "Solicitado";
+
+            if (request.IdLeito.HasValue)
+            {
+                var leito = await _context.Leitos.FindAsync(request.IdLeito.Value);
+                if (leito == null || leito.Disponiveis <= 0)
+                {
+                    return BadRequest("O leito selecionado não possui mais vagas disponíveis.");
+                }
+                leito.Disponiveis -= 1;
+            }
+
+            var novaTransferencia = new Transferencium
+            {
+                IdUpa = idUpa,
+                IdLeito = request.IdLeito,
+                Iniciais = request.Paciente.Trim(),
+                Idade = request.Idade,
+                Especialidade = request.Especialidade.Trim(),
+                Saturacao = request.Saturacao,
+                FreqCardiaca = request.FreqCardiaca,
+                Pressao = request.Pressao,
+                Score = score,
+                Risco = risco,
+                Status = statusInicial,
+                CriadoEm = DateTime.Now
+            };
+
+            try
+            {
+                _context.Transferencia.Add(novaTransferencia);
+                await _context.SaveChangesAsync();
+
+                _context.Historicos.Add(new Historico
+                {
+                    IdTransferencia = novaTransferencia.IdTransferencia,
+                    IdGestor = ObterIdGestorLogado(),
+                    StatusAntigo = null,
+                    StatusNovo = statusInicial,
+                    DataHora = DateTime.Now
+                });
+                await _context.SaveChangesAsync();
+
+                return Ok(new
+                {
+                    idTransferencia = novaTransferencia.IdTransferencia,
+                    codigoSolicitacao = $"VT-{novaTransferencia.CriadoEm.Year}-{novaTransferencia.IdTransferencia:D4}",
+                    score = novaTransferencia.Score,
+                    risco = novaTransferencia.Risco,
+                    status = novaTransferencia.Status
+                });
+            }
+            catch (DbUpdateException)
+            {
+                return StatusCode(500, "Erro ao salvar a solicitação no banco de dados.");
+            }
+        }
+
+        [HttpPut("/api/Transferencia/{id}/status")]
+        public async Task<IActionResult> AtualizarStatusApi(int id, [FromBody] AtualizarStatusTransferenciaRequest request)
+        {
+            if (request == null || string.IsNullOrWhiteSpace(request.NovoStatus))
+            {
+                return BadRequest("Informe o novo status da transferência.");
+            }
+
+            var transferencia = await _context.Transferencia
+                .Include(t => t.IdLeitoNavigation)
+                .FirstOrDefaultAsync(t => t.IdTransferencia == id);
+
+            if (transferencia == null)
+            {
+                return NotFound("Transferência não encontrada.");
+            }
+
+            string statusAntigo = transferencia.Status;
+            string novoStatus = request.NovoStatus.Trim();
+
+            if (statusAntigo == novoStatus)
+            {
+                return Ok(new { mensagem = "Status já atualizado.", status = transferencia.Status });
+            }
+
+            // Se cancelar uma transferência que ocupava vaga, devolve o leito
+            bool ocupavaVaga = transferencia.IdLeito.HasValue &&
+                               (statusAntigo == "LeitoReservado" || statusAntigo == "EmTransito");
+
+            if (ocupavaVaga && novoStatus == "Cancelado")
+            {
+                var leito = await _context.Leitos.FindAsync(transferencia.IdLeito.Value);
+                if (leito != null && leito.Disponiveis < leito.Total)
+                {
+                    leito.Disponiveis += 1;
+                }
+            }
+
+            transferencia.Status = novoStatus;
+
+            _context.Historicos.Add(new Historico
+            {
+                IdTransferencia = transferencia.IdTransferencia,
+                IdGestor = ObterIdGestorLogado(),
+                StatusAntigo = statusAntigo,
+                StatusNovo = novoStatus,
+                DataHora = DateTime.Now
+            });
+
+            await _context.SaveChangesAsync();
+
+            return Ok(new
+            {
+                idTransferencia = transferencia.IdTransferencia,
+                statusAntigo,
+                statusNovo = transferencia.Status
+            });
+        }
+
+        private async Task<int> ResolverIdUpaAsync(int? idUpaInformado)
+        {
+            if (idUpaInformado.HasValue && idUpaInformado.Value > 0)
+                return idUpaInformado.Value;
+
+            if (int.TryParse(User.FindFirstValue("IdUnidade"), out int idUnidadeUsuario) && idUnidadeUsuario > 0)
+            {
+                var unidade = await _context.UnidadeSaudes.FindAsync(idUnidadeUsuario);
+                if (unidade != null && unidade.Tipo.Equals("UPA", StringComparison.OrdinalIgnoreCase))
+                    return unidade.IdUnidade;
+            }
+
+            return await _context.UnidadeSaudes
+                .Where(u => u.Tipo == "UPA")
+                .Select(u => u.IdUnidade)
+                .FirstOrDefaultAsync();
+        }
+
+        // ==========================================
+        // ROTAS MVC ORIGINAIS
+        // ==========================================
+
         // GET: Transferencia
         public async Task<IActionResult> Index()
         {
@@ -309,25 +547,36 @@ namespace VitaLink.Controllers
             ViewData["IdLeito"] = new SelectList(leitos, "IdLeito", "Descricao", idLeitoSelecionado);
         }
 
-        private static (int score, string risco) CalcularTriagem(int saturacao, int freqCardiaca, int pressao)
+        private static (int score, string risco) CalcularTriagem(int spo2, int fc, int pas)
         {
-            int score = 10;
+            int pontosSat = 0;
+            int pontosFc = 0;
+            int pontosPas = 0;
 
-            if (saturacao < 90) score += 45;
-            else if (saturacao <= 93) score += 25;
+            if (spo2 <= 85)
+                pontosSat = 100;
+            else if (spo2 < 95)
+                pontosSat = (int)Math.Round(((95.0 - spo2) / (95.0 - 85.0)) * 100.0);
 
-            if (freqCardiaca > 130 || freqCardiaca < 45) score += 25;
-            else if (freqCardiaca > 110) score += 15;
+            if (fc <= 40 || fc >= 150)
+                pontosFc = 100;
+            else if (fc < 60)
+                pontosFc = (int)Math.Round(((60.0 - fc) / (60.0 - 40.0)) * 100.0);
+            else if (fc > 100)
+                pontosFc = (int)Math.Round(((fc - 100.0) / (150.0 - 100.0)) * 100.0);
 
-            if (pressao < 90 || pressao > 200) score += 20;
-            else if (pressao < 100 || pressao > 160) score += 10;
+            if (pas <= 75 || pas >= 220)
+                pontosPas = 100;
+            else if (pas < 100)
+                pontosPas = (int)Math.Round(((100.0 - pas) / (100.0 - 75.0)) * 100.0);
+            else if (pas > 140)
+                pontosPas = (int)Math.Round(((pas - 140.0) / (220.0 - 140.0)) * 100.0);
 
-            score = Math.Min(score, 100);
+            int score = Math.Min(pontosSat + pontosFc + pontosPas, 100);
 
             string risco = score >= 75 ? "VERMELHO"
                          : score >= 50 ? "LARANJA"
-                         : score >= 25 ? "AMARELO"
-                         : "VERDE";
+                         : "AMARELO";
 
             return (score, risco);
         }
@@ -346,5 +595,24 @@ namespace VitaLink.Controllers
         {
             return (_context.Transferencia?.Any(e => e.IdTransferencia == id)).GetValueOrDefault();
         }
+    }
+
+    public class NovaTransferenciaRequest
+    {
+        public int? IdUpa { get; set; }
+        public int? IdLeito { get; set; }
+        public string Paciente { get; set; }
+        public int Idade { get; set; }
+        public string Especialidade { get; set; }
+        public int Saturacao { get; set; }
+        public int FreqCardiaca { get; set; }
+        public int Pressao { get; set; }
+        public string Prontuario { get; set; }
+        public string ResumoClinico { get; set; }
+    }
+
+    public class AtualizarStatusTransferenciaRequest
+    {
+        public string NovoStatus { get; set; }
     }
 }
