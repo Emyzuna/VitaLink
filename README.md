@@ -8,7 +8,7 @@
 ![License](https://img.shields.io/badge/SENAI-Projeto_Final_2026-blue)
 
 🔗 **Links Rápidos:**
-* 🎥 **Vídeo Demonstrativo (3 a 5 min):** *Indisponível no momento*
+* 🎥 **Vídeo Demonstrativo (3 a 5 min):** *(https://drive.google.com/file/d/1Bj0cHBoJxlBydy9VKa4uyoXiwehMBJO6/view?usp=sharing)*
 * 🌐 **Aplicação em Produção (Deploy):** *[Indisponível no momento]*
 
 ---
